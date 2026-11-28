@@ -209,3 +209,9 @@ button:disabled,.btn:disabled{opacity:.58;cursor:not-allowed;filter:saturate(.55
 .file-label{display:inline-flex;align-items:center;gap:9px;flex-wrap:wrap;padding:11px 14px;border:1px solid #806638;border-radius:10px;background:#1b2430;color:#f2d48b;font-size:12px;font-weight:700}
 .file-label input{display:block;max-width:100%;margin-top:6px;color:#d9e0e8;font-size:12px}
 .file-label input::file-selector-button,.media-picker-label input::file-selector-button{margin-right:10px;padding:9px 12px;border:1px solid #8b713e;border-radius:7px;background:linear-gradient(135deg,#f2d48b,#d9a83f);color:#17140d;font-weight:800}
+
+/* ACADEX 3.2.7 — approval gate and governance visibility */
+#verificationApprovalGate{position:fixed;inset:0;z-index:10020;display:grid;place-items:center;padding:20px;background:rgba(4,7,11,.94);backdrop-filter:blur(12px)}
+.verification-gate-panel{width:min(100%,520px);max-height:90dvh;overflow:auto}
+.verification-status-pill{display:inline-flex;align-items:center;margin:10px 0 18px;padding:9px 13px;border:1px solid #8a6e38;border-radius:999px;background:#282316;color:#f2d48b;font-size:12px;font-weight:800}
+#adminNavLink.hidden,#adminFooterLink.hidden{display:none!important}
