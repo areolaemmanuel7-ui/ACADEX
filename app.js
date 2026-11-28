@@ -133,7 +133,7 @@ async function ensureSupabaseSdk(){if(window.supabase?.createClient)return true;
 let acadexNoticeChannels=[],acadexNoticeSeen=new Set(),acadexNoticeReady=false;
 function browserNotice(title,body,moduleKey='connect',tag='acadex-'+moduleKey){
  if(!user||!('Notification'in window)||Notification.permission!=='granted')return;
- navigator.serviceWorker?.getRegistration().then(reg=>{if(reg)return reg.showNotification(title,{body,icon:'./manifest-icon-192.png',badge:'./manifest-icon-192.png',tag,data:{module:moduleKey},renotify:false});return new Notification(title,{body,tag})}).catch(()=>{try{new Notification(title,{body,tag})}catch{}});
+ navigator.serviceWorker?.getRegistration().then(reg=>{if(reg)return reg.showNotification(title,{body,tag,data:{module:moduleKey},renotify:false});return new Notification(title,{body,tag})}).catch(()=>{try{new Notification(title,{body,tag})}catch{}});
 }
 function addNotificationControl(){
  if(document.getElementById('acadexBrowserNoticeBtn'))return;
@@ -150,7 +150,7 @@ async function startAcadexBrowserNotifications(){
  if(!('Notification'in window))return;
  if(profile&&!profileIsComplete(profile))browserNotice('Complete your ACADEX profile','Finish your student profile to unlock your campus experience.','profiles','acadex-profile-completion');
  if(Notification.permission!=='granted')return;
- const sub=(name,table,callback)=>{const ch=db.channel(name).on('postgres_changes',{event:'INSERT',schema:'public',table},payload=>callback(payload.new||{})).subscribe();acadexNoticeChannels.push(ch)};
+ const sub=(name,table,callback)=>{const ch=db.channel(name).on('postgres_changes',{event:'*',schema:'public',table},payload=>{if(payload.eventType==='INSERT'||payload.eventType==='UPDATE')callback(payload.new||{})}).subscribe();acadexNoticeChannels.push(ch)};
  const memberships=await db.from('connect_conversation_members').select('conversation_id').eq('user_id',user.id);
  if(!memberships.error)for(const item of memberships.data||[]){const id=item.conversation_id;const ch=db.channel('acadex-notice-message-'+id+'-'+user.id).on('postgres_changes',{event:'INSERT',schema:'public',table:'connect_messages',filter:'conversation_id=eq.'+id},payload=>{const m=payload.new||{};if(m.sender_id===user.id||!m.id||acadexNoticeSeen.has(m.id))return;acadexNoticeSeen.add(m.id);browserNotice('New private message','You have a new message in ACADEX Connect.','connect','acadex-message-'+m.id)}).subscribe();acadexNoticeChannels.push(ch)}
  const published=(table,module,title)=>sub('acadex-notice-'+table+'-'+user.id,table,row=>{const status=String(row.status||row.review_status||'').toLowerCase();if(!['published','approved','active'].includes(status))return;if(row.user_id===user.id||row.created_by===user.id||row.submitted_by===user.id)return;const id=row.id||Date.now();if(acadexNoticeSeen.has(id))return;acadexNoticeSeen.add(id);browserNotice(title,String(row.title||'A new item is available on ACADEX.'),module,'acadex-publication-'+table+'-'+id)});
