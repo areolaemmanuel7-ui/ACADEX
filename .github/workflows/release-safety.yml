@@ -33,22 +33,22 @@ jobs:
           const path = require('node:path');
           for (const htmlFile of ['index.html', 'admin.html']) {
             const html = fs.readFileSync(htmlFile, 'utf8');
-            for (const match of html.matchAll(/<script\\b[^>]*\\bsrc=["']([^"']+)["']/gi)) {
+            for (const match of html.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["']/gi)) {
               const src = match[1];
-              if (/^(https?:)?\\/\\//i.test(src)) continue;
-              const local = src.split('?')[0].split('#')[0].replace(/^\\.\\//, '');
+              if (/^(https?:)?\/\//i.test(src)) continue;
+              const local = src.split('?')[0].split('#')[0].replace(/^\.\//, '');
               if (!fs.existsSync(path.resolve(path.dirname(htmlFile), local))) {
                 throw new Error(`Missing local script ${src} referenced by ${htmlFile}`);
               }
             }
           }
           const sw = fs.readFileSync('sw.js', 'utf8');
-          const list = sw.match(/const FILES=\\[([^\\]]*)\\]/);
+          const list = sw.match(/const FILES=\[([^\]]*)\]/);
           if (!list) throw new Error('Could not read service-worker offline file list.');
           for (const match of list[1].matchAll(/['"]([^'"]+)['"]/g)) {
             const file = match[1];
             if (file === './') continue;
-            if (!fs.existsSync(file.replace(/^\\.\\//, ''))) {
+            if (!fs.existsSync(file.replace(/^\.\//, ''))) {
               throw new Error(`Missing service-worker cache file: ${file}`);
             }
           }
