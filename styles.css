@@ -189,3 +189,16 @@ button:not(.btn):not(.module-card):not(.modal-close):hover{color:#fff0c4;backgro
 button:disabled,.btn:disabled{opacity:.58;cursor:not-allowed;filter:saturate(.55)}
 #authSwitch{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:16px;color:#c3cad4}
 #authSwitch button{margin:2px}
+
+
+/* 3.2.6 — explicit auth action layout: prevents browser-default white buttons */
+#authSwitch{display:flex!important;flex-direction:column;align-items:stretch!important;justify-content:flex-start!important;gap:10px!important;margin:17px 0 0!important;color:#d5dce6!important;font-size:12px}
+#authSwitch .auth-switch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;width:100%}
+#authSwitch .auth-switch-btn{display:inline-flex!important;align-items:center;justify-content:center;min-height:38px!important;padding:9px 15px!important;border-radius:9px!important;font-size:12px!important;font-weight:700!important;line-height:1.2!important;text-decoration:none!important;appearance:none!important;-webkit-appearance:none!important;box-shadow:0 4px 12px #0003!important}
+#authSwitch .auth-switch-btn.outline{background:#17202b!important;color:#f2d48b!important;border:1px solid #806638!important}
+#authSwitch .auth-switch-btn.gold{background:linear-gradient(135deg,#f2d48b,#d9a83f)!important;color:#17140d!important;border:1px solid #d9a83f!important}
+#authSwitch .auth-switch-btn:active{transform:scale(.98)}
+#authForm #authSubmit{min-height:46px;font-size:13px;letter-spacing:.2px}
+#authForm #authMessage{margin:10px 0 0;line-height:1.5}
+.live-user-counter strong{min-width:2ch}
+.live-user-counter strong:empty:after{content:'…'}
