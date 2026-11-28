@@ -181,3 +181,11 @@ button:focus-visible,.btn:focus-visible{outline:2px solid #f2d48b;outline-offset
 .btn.outline{color:#f2d48b!important;background:#171d27!important;border:1px solid #76613a!important}
 .btn.outline:hover{background:#282a2a!important;border-color:#e6b957!important}
 @media(max-width:700px){.connect-composer textarea,#studentSearch,#chatForm textarea{font-size:16px!important;min-height:52px}.media-picker-label{padding:12px}.live-user-counter{flex-wrap:wrap}}
+
+
+/* Consistent theme for any remaining native or dynamically generated buttons */
+button:not(.btn):not(.module-card):not(.modal-close){color:#f2d48b;background:linear-gradient(145deg,#202936,#141a23);border:1px solid #665633;border-radius:8px;padding:9px 13px;font-weight:700}
+button:not(.btn):not(.module-card):not(.modal-close):hover{color:#fff0c4;background:#2a2c2a;border-color:#e6b957}
+button:disabled,.btn:disabled{opacity:.58;cursor:not-allowed;filter:saturate(.55)}
+#authSwitch{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:16px;color:#c3cad4}
+#authSwitch button{margin:2px}
