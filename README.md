@@ -1,4 +1,4 @@
-# ACADEX 3.0 — Everything Campus. One Ecosystem.
+# ACADEX 3.2.7 — Everything Campus. One Ecosystem.
 
 ACADEX is a mobile-first campus platform hosted as a static GitHub Pages frontend and powered by one Supabase project for shared student authentication and database services.
 
@@ -14,7 +14,7 @@ ACADEX is a mobile-first campus platform hosted as a static GitHub Pages fronten
 8. **Campus Voting & Elections** — election creation, candidate nominations, admin approval and one-vote ballots.
 9. **ACADEX Connect** — campus feed, image/video posts, comments, reactions, reports, public communities, private direct chats and private media attachments.
 
-The current production frontend is a single responsive application shell with query-based module workspaces (`?module=<key>`), not nine independently deployed frontends yet. All modules use the same Supabase Auth identity and preserve existing module-specific tables. Row Level Security restricts data access; Module Admins are scoped by module key.
+The current production frontend is a single responsive application shell with query-based module workspaces (`?module=<key>`), not nine independently deployed frontends yet. All modules use the same Supabase Auth identity and preserve existing module-specific tables. Verified-student access is enforced both in the application and with restrictive Supabase Row Level Security policies on the nine module workspaces and their supporting Connect, event and election tables. Complete profiles that are awaiting review can access their profile/verification screen but cannot use the other student modules. When an administrator approves a profile, a realtime profile update unlocks the modules without requiring a new account.
 
 ## Contact
 
