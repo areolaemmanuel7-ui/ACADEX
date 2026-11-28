@@ -67,3 +67,28 @@ body[data-module] .content-card .btn.gold{background:var(--mx-accent);border-col
 .username-tag{color:#d8b45d;font-weight:700;letter-spacing:.02em}
 .mention-link{display:inline;border:0;background:transparent;color:#d9b45b;font:inherit;font-weight:750;padding:0 2px;cursor:pointer;text-decoration:none}
 .mention-link:hover,.mention-link:focus-visible{text-decoration:underline;color:#f4d783}
+
+/* Mandatory student profile gate */
+body.profile-incomplete{overflow:hidden}
+body.profile-incomplete #ecosystem,
+body.profile-incomplete #workspace,
+body.profile-incomplete header,
+body.profile-incomplete nav,
+body.profile-incomplete footer{display:none!important}
+#profileCompletionGate{position:fixed;inset:0;z-index:99999;overflow-y:auto;background:radial-gradient(ellipse at top,#282116 0%,#0a0a0a 56%);display:grid;place-items:center;padding:24px 16px;color:#f7f4ed}
+.profile-gate-panel{width:min(100%,620px);margin:auto;background:#111;border:1px solid rgba(214,177,92,.36);border-radius:22px;padding:clamp(22px,5vw,38px);box-shadow:0 24px 90px #0009}
+.profile-gate-brand{font-size:15px;font-weight:900;letter-spacing:.24em;color:#d8b45d;margin-bottom:28px}
+.profile-gate-panel h1{font-size:clamp(26px,5vw,38px);line-height:1.12;margin:8px 0 12px;color:#fff}
+.profile-gate-intro{color:#c5c0b5;line-height:1.6;margin:0 0 22px}
+.profile-gate-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.profile-gate-form label{display:grid;gap:7px;color:#e9e2d2;font-size:13px;font-weight:650}
+.profile-gate-form label input{width:100%;min-width:0;box-sizing:border-box;background:#090909;border:1px solid #494237;border-radius:10px;padding:13px;color:#fff;font:inherit;outline:none}
+.profile-gate-form label input:focus{border-color:#d8b45d;box-shadow:0 0 0 2px #d8b45d22}
+.profile-gate-form label small{color:#a9a294;font-size:11px;font-weight:400}
+.handle-input{display:flex;align-items:center;background:#090909;border:1px solid #494237;border-radius:10px;padding-left:13px;color:#d8b45d;font-size:17px;font-weight:800}
+.handle-input input{border:0!important;box-shadow:none!important}
+.profile-gate-message{grid-column:1/-1;min-height:18px;color:#f0c56b;font-size:13px;margin:0}
+.profile-gate-submit{grid-column:1/-1;width:100%;padding:14px}
+.profile-gate-submit:disabled{opacity:.6;cursor:wait}
+.profile-gate-logout{grid-column:1/-1;background:none;border:0;color:#bdb5a5;text-decoration:underline;padding:7px;cursor:pointer}
+@media(max-width:560px){.profile-gate-form{grid-template-columns:1fr}.profile-gate-panel{padding:22px 18px}.profile-gate-form .profile-gate-submit,.profile-gate-message,.profile-gate-logout{grid-column:1}}
