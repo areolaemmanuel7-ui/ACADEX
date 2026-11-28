@@ -215,3 +215,33 @@ button:disabled,.btn:disabled{opacity:.58;cursor:not-allowed;filter:saturate(.55
 .verification-gate-panel{width:min(100%,520px);max-height:90dvh;overflow:auto}
 .verification-status-pill{display:inline-flex;align-items:center;margin:10px 0 18px;padding:9px 13px;border:1px solid #8a6e38;border-radius:999px;background:#282316;color:#f2d48b;font-size:12px;font-weight:800}
 #adminNavLink.hidden,#adminFooterLink.hidden{display:none!important}
+
+
+/* ACADEX 3.2.9 — universal gold actions and reliable Android text entry */
+button:not(.module-card):not(.modal-close):not(.mention-link):not(.profile-gate-logout):not(.admin-nav-link){
+  background:linear-gradient(135deg,#f5d889 0%,#e8b84b 55%,#d39a2e 100%)!important;
+  border:1px solid #d8a83f!important;color:#17140d!important;
+  box-shadow:0 4px 14px rgba(216,165,58,.16);
+}
+button:not(.module-card):not(.modal-close):not(.mention-link):not(.profile-gate-logout):not(.admin-nav-link):hover{
+  background:linear-gradient(135deg,#ffe8a8,#edbd50)!important;color:#17140d!important;border-color:#f4d889!important;
+}
+button:disabled{opacity:.58;filter:saturate(.65)}
+input:not([type=file]),textarea,select{
+  font-size:16px;touch-action:manipulation;pointer-events:auto;
+  -webkit-user-select:text;user-select:text;
+}
+input:not([type=file]):focus,textarea:focus,select:focus{
+  outline:2px solid rgba(242,212,139,.72)!important;outline-offset:2px;
+}
+input[type=search]{-webkit-appearance:none;appearance:none}
+input::placeholder,textarea::placeholder{opacity:.78}
+.file-label input::file-selector-button,.media-picker-label input::file-selector-button{
+  background:linear-gradient(135deg,#f5d889,#d9a83f)!important;color:#17140d!important;border:1px solid #d8a83f!important;
+}
+.mention-suggestions{display:grid;gap:5px;position:relative;z-index:30;max-height:220px;overflow:auto;margin-top:6px;padding:7px;border:1px solid #806638;border-radius:11px;background:#111923;box-shadow:0 12px 28px #0009}
+.mention-suggestion{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:9px 11px!important;border-radius:8px!important}
+.mention-suggestion small{opacity:.75}
+.mention-empty{margin:4px;padding:8px;color:#c5bda9;font-size:12px}
+.connect-searchbox input,.connect-composer textarea#connectBody,#chatForm textarea{font-size:16px!important;min-height:48px;touch-action:manipulation;pointer-events:auto}
+@media(max-width:600px){.mention-suggestions{max-height:180px}.connect-searchbox input{min-height:54px}}
