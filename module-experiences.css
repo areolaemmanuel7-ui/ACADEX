@@ -92,3 +92,33 @@ body.profile-incomplete footer{display:none!important}
 .profile-gate-submit:disabled{opacity:.6;cursor:wait}
 .profile-gate-logout{grid-column:1/-1;background:none;border:0;color:#bdb5a5;text-decoration:underline;padding:7px;cursor:pointer}
 @media(max-width:560px){.profile-gate-form{grid-template-columns:1fr}.profile-gate-panel{padding:22px 18px}.profile-gate-form .profile-gate-submit,.profile-gate-message,.profile-gate-logout{grid-column:1}}
+
+/* ACADEX Connect refreshed layout */
+.connect-composer{display:grid;gap:14px;padding:20px;border:1px solid rgba(220,178,78,.25);border-radius:18px;background:linear-gradient(145deg,rgba(224,181,82,.10),rgba(255,255,255,.025));margin-bottom:18px}
+.connect-composer textarea{min-height:108px;width:100%;resize:vertical}
+.connect-feed{display:grid;gap:14px;margin:18px 0}
+.connect-feed .content-card{padding:18px;border-radius:16px}
+.connect-media{display:block;width:100%;max-height:460px;object-fit:contain;border-radius:14px;margin:12px 0;background:#080808}
+.connect-directory,.connect-panel{padding:20px;border:1px solid rgba(220,178,78,.20);border-radius:18px;margin:18px 0;background:linear-gradient(160deg,rgba(255,255,255,.035),rgba(255,255,255,.012))}
+.connect-section-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px}
+.connect-section-heading h3{margin:5px 0 4px;font-size:1.25rem}
+.connect-section-heading .muted{margin:0;max-width:560px}
+.connect-live-tag{font-size:.65rem;letter-spacing:.12em;color:#e4bd63;border:1px solid rgba(228,189,99,.35);border-radius:99px;padding:7px 10px;white-space:nowrap}
+.connect-searchbox{position:relative;display:grid;grid-template-columns:42px 1fr;align-items:center;border:1px solid rgba(228,189,99,.42);border-radius:13px;background:#090909;padding:5px 12px;margin:12px 0 6px}
+.connect-searchbox .connect-at{grid-row:1;color:#e4bd63;font-size:1.25rem;font-weight:800;text-align:center}
+.connect-searchbox input{grid-column:2;grid-row:1;width:100%;border:0!important;background:transparent!important;outline:none!important;box-shadow:none!important;min-height:46px}
+.connect-search-hint{grid-column:2;color:#999;font-size:.75rem;padding:0 0 7px}
+.connect-person{display:flex;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px solid rgba(255,255,255,.08)}
+.connect-avatar{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#f2d58d,#a97722);color:#17120a;font-weight:800}
+.connect-person-info{display:grid;gap:3px;min-width:0;flex:1}
+.connect-person-info strong{color:#e4bd63;font-size:.82rem}
+.connect-person-info small{color:#9c9c9c;overflow-wrap:anywhere}
+.connect-empty,.connect-error{padding:14px;border-radius:12px;background:rgba(255,255,255,.035);color:#aaa;font-size:.88rem}
+.connect-error{color:#f0a3a3}
+.connect-messages-panel #activeChat{margin-top:14px}
+.connect-messages-panel .chat-messages{max-height:55vh;overflow:auto;padding:12px;background:#090909;border-radius:14px}
+.connect-messages-panel .chat-bubble{max-width:88%;padding:10px 13px;border-radius:14px;background:#202020;margin:9px 0}
+.connect-messages-panel .chat-bubble.mine{margin-left:auto;background:rgba(190,145,49,.20);border:1px solid rgba(220,178,78,.18)}
+.connect-messages-panel #chatForm{display:grid;gap:10px;margin-top:12px}
+.connect-messages-panel #chatForm textarea{width:100%;min-height:72px}
+@media(max-width:600px){.connect-directory,.connect-panel{padding:15px}.connect-section-heading{display:block}.connect-live-tag{display:inline-block;margin-top:10px}.connect-person{gap:9px}.connect-person .btn{padding:8px 10px;font-size:.78rem}.connect-person-info small{font-size:.7rem}}
