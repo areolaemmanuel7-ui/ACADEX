@@ -16,6 +16,11 @@ ACADEX is a mobile-first campus platform hosted as a static GitHub Pages fronten
 
 The current production frontend is a single responsive application shell with query-based module workspaces (`?module=<key>`), not nine independently deployed frontends yet. All modules use the same Supabase Auth identity and preserve existing module-specific tables. Row Level Security restricts data access; Module Admins are scoped by module key.
 
+## Contact
+
+- Official ACADEX support and administration contact: acadexconsult@gmail.com
+- This is a contact inbox; it is not configured as a transactional authentication sender. Supabase confirmation and password-reset delivery require a separately configured email provider.
+
 ## Administration
 
 - Super Admin account: controlled by `public.admin_users` with role `super_admin`.
