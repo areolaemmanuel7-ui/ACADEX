@@ -142,3 +142,7 @@ body.profile-incomplete footer{display:none!important}
 #studentResults{min-height:12px;margin-top:12px}
 #studentResults:empty{display:none}
 @media(max-width:600px){.connect-composer{padding:15px}.connect-composer textarea#connectBody{min-height:145px;font-size:16px}.connect-compose-actions{align-items:stretch;flex-direction:column}.connect-compose-actions .btn,.connect-compose-actions .file-label{width:100%;justify-content:center}.connect-search-button{min-height:50px}}
+
+.verification-pending{border:1px solid rgba(219,177,77,.42);background:linear-gradient(135deg,rgba(219,177,77,.1),rgba(255,255,255,.025));padding:20px;border-radius:16px;margin:14px 0}
+.verification-pending h3{margin:5px 0 9px;color:#edcc82}
+.verification-pending p{line-height:1.6}
