@@ -1,6 +1,6 @@
 {
-  "enabled": true,
-  "message": "Dearest User, ACADEX is undergoing a full system upgrade and security review. Please check back in 3 hours. Your account and campus data remain safe.",
-  "checkback": "2026-11-28T23:16:00+01:00",
+  "enabled": false,
+  "message": "ACADEX is open. Welcome back — Everything Campus. One Ecosystem.",
+  "checkback": null,
   "timezone": "Africa/Lagos"
 }
