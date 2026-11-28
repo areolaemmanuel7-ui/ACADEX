@@ -60,3 +60,5 @@ body[data-module] .content-card .btn.gold{background:var(--mx-accent);border-col
 .content-card [data-application][data-stage="Interview"]{border-color:#6fa7d8;color:#8bc4f2}
 .content-card [data-application][data-stage="Offer received"]{border-color:#68bd8a;color:#8be0a9}
 @media(max-width:560px){.mx-dashboard{padding:13px}.mx-kpis{gap:7px}.mx-kpis>div{padding:9px}.mx-kpis b{font-size:19px}.mx-dash-head{align-items:flex-start}}
+
+.mx-status{display:inline-flex;align-items:center;padding:3px 7px;border:1px solid var(--mx-line);border-radius:99px;color:var(--mx-accent);font-size:9px;text-transform:capitalize}
