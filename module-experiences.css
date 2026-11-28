@@ -122,3 +122,8 @@ body.profile-incomplete footer{display:none!important}
 .connect-messages-panel #chatForm{display:grid;gap:10px;margin-top:12px}
 .connect-messages-panel #chatForm textarea{width:100%;min-height:72px}
 @media(max-width:600px){.connect-directory,.connect-panel{padding:15px}.connect-section-heading{display:block}.connect-live-tag{display:inline-block;margin-top:10px}.connect-person{gap:9px}.connect-person .btn{padding:8px 10px;font-size:.78rem}.connect-person-info small{font-size:.7rem}}
+
+.connect-author-tag{display:inline-block;color:#e4bd63;font-size:.76rem;margin-top:3px}
+.connect-empty-feed{padding:28px!important;text-align:center;border:1px dashed rgba(228,189,99,.32)!important}
+.connect-empty-feed h3{margin:8px 0}
+.connect-empty-feed p{max-width:520px;margin:0 auto 16px}
