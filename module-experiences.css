@@ -127,3 +127,18 @@ body.profile-incomplete footer{display:none!important}
 .connect-empty-feed{padding:28px!important;text-align:center;border:1px dashed rgba(228,189,99,.32)!important}
 .connect-empty-feed h3{margin:8px 0}
 .connect-empty-feed p{max-width:520px;margin:0 auto 16px}
+
+/* Connect touch and mobile keyboard usability */
+.connect-composer{position:relative;z-index:1;touch-action:pan-y}
+.connect-compose-label{display:block;color:#e8c777;font-weight:750;font-size:.96rem}
+.connect-composer textarea#connectBody{display:block;position:relative;z-index:2;width:100%;min-height:125px;padding:15px;box-sizing:border-box;border:1px solid rgba(228,189,99,.35);border-radius:13px;background:#090a0c;color:#fff;font:inherit;font-size:16px;line-height:1.5;opacity:1;pointer-events:auto;touch-action:manipulation;user-select:text;-webkit-user-select:text;-webkit-appearance:none}
+.connect-composer textarea#connectBody:focus,.connect-searchbox input:focus{outline:2px solid rgba(228,189,99,.6)!important;outline-offset:2px}
+.connect-compose-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.connect-compose-hint{margin:0;color:#96918a;font-size:.76rem}
+.connect-search-form{display:grid;gap:12px}
+.connect-searchbox{grid-template-columns:38px minmax(0,1fr);cursor:text;touch-action:manipulation}
+.connect-searchbox input{display:block;min-width:0;min-height:52px;padding:10px 6px;font-size:16px!important;color:#fff!important;pointer-events:auto;user-select:text;-webkit-user-select:text;-webkit-appearance:none}
+.connect-search-button{width:100%;min-height:48px;display:flex;align-items:center;justify-content:center;gap:9px;font-weight:750}
+#studentResults{min-height:12px;margin-top:12px}
+#studentResults:empty{display:none}
+@media(max-width:600px){.connect-composer{padding:15px}.connect-composer textarea#connectBody{min-height:145px;font-size:16px}.connect-compose-actions{align-items:stretch;flex-direction:column}.connect-compose-actions .btn,.connect-compose-actions .file-label{width:100%;justify-content:center}.connect-search-button{min-height:50px}}
