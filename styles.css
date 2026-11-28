@@ -202,3 +202,10 @@ button:disabled,.btn:disabled{opacity:.58;cursor:not-allowed;filter:saturate(.55
 #authForm #authMessage{margin:10px 0 0;line-height:1.5}
 .live-user-counter strong{min-width:2ch}
 .live-user-counter strong:empty:after{content:'…'}
+
+
+/* Visible upload controls on Android and desktop */
+.file-label,.media-picker-label{cursor:pointer}
+.file-label{display:inline-flex;align-items:center;gap:9px;flex-wrap:wrap;padding:11px 14px;border:1px solid #806638;border-radius:10px;background:#1b2430;color:#f2d48b;font-size:12px;font-weight:700}
+.file-label input{display:block;max-width:100%;margin-top:6px;color:#d9e0e8;font-size:12px}
+.file-label input::file-selector-button,.media-picker-label input::file-selector-button{margin-right:10px;padding:9px 12px;border:1px solid #8b713e;border-radius:7px;background:linear-gradient(135deg,#f2d48b,#d9a83f);color:#17140d;font-weight:800}
