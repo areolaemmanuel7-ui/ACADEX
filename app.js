@@ -71,7 +71,6 @@ connect:{key:'connect',title:'ACADEX Connect',desc:'Campus feed, media sharing, 
 rewards:{key:'rewards',title:'ACADEX Rewards',desc:'Invite students, earn points and help grow your campus community.',table:'acadex_referral_codes'}
 };
 let db=null,user=null,current=null,profile=null,authMode='signup',busy=false,checkinProcessed=false,currentModuleRows=[],activeModuleFilter='';
-const connectChat=window.ACADEXConnectChat.create({$:id=>document.getElementById(id),esc:v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),toast,getDb:()=>db,getUser:()=>user,setAuth});
 const moduleExperience={
  opportunities:{kicker:'CAREER INTELLIGENCE',headline:'Find the next opportunity.',sub:'A focused career workspace for jobs, internships, scholarships and the people opening doors.',tabs:['All opportunities','Jobs','Internships','Scholarships'],features:[['01','Discover','Explore relevant roles and funding opportunities.'],['02','Track','Keep deadlines and applications in view.'],['03','Connect','Find organisations and career events.']]},
  library:{kicker:'KNOWLEDGE CENTRE',headline:'Your campus learning library.',sub:'Explore course resources, research materials and books in one organised study space.',tabs:['All resources','Course notes','Textbooks','Research'],features:[['01','Explore shelves','Browse by course, department and institution.'],['02','Build reading lists','Save useful materials for later study.'],['03','Research better','Organise sources and discover books worldwide.']]},
@@ -109,6 +108,7 @@ function toggleSaved(button){const key=button.dataset.saveKey;if(!key)return;let
 
 const referralStorageKey='acadex_referral_code';
 const toast=m=>{const t=$('toast');if(!t)return;t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800)};
+const connectChat=window.ACADEXConnectChat.create({$:id=>document.getElementById(id),esc:v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),toast,getDb:()=>db,getUser:()=>user,setAuth});
 const show=(id)=>$(id)?.classList.remove('hidden'),hide=id=>$(id)?.classList.add('hidden');
 const safeLink=v=>{try{const u=new URL(v);return ['http:','https:'].includes(u.protocol)?u.href:'#'}catch{return '#'}};
 async function copyText(text){
