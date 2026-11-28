@@ -62,3 +62,8 @@ body[data-module] .content-card .btn.gold{background:var(--mx-accent);border-col
 @media(max-width:560px){.mx-dashboard{padding:13px}.mx-kpis{gap:7px}.mx-kpis>div{padding:9px}.mx-kpis b{font-size:19px}.mx-dash-head{align-items:flex-start}}
 
 .mx-status{display:inline-flex;align-items:center;padding:3px 7px;border:1px solid var(--mx-line);border-radius:99px;color:var(--mx-accent);font-size:9px;text-transform:capitalize}
+
+/* Public student handles and interactive mentions */
+.username-tag{color:#d8b45d;font-weight:700;letter-spacing:.02em}
+.mention-link{display:inline;border:0;background:transparent;color:#d9b45b;font:inherit;font-weight:750;padding:0 2px;cursor:pointer;text-decoration:none}
+.mention-link:hover,.mention-link:focus-visible{text-decoration:underline;color:#f4d783}
