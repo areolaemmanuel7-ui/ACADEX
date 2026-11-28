@@ -1,4 +1,4 @@
-const CACHE='acadex-3.2.2-admin-alerts-security';
+const CACHE='acadex-3.2.3-connect-keyboard-search';
 const FILES=['./','./index.html','./maintenance.html','./styles.css','./module-experiences.css','./app.js','./config.js','./manifest.webmanifest','./privacy.html','./terms.html','./admin.html','./admin.js'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('acadex-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
