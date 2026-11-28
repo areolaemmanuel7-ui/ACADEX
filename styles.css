@@ -138,3 +138,22 @@ footer{border-color:#293444}
 .admin-full-preview dl{display:grid;grid-template-columns:minmax(100px, .7fr) minmax(0,1.5fr);gap:7px 12px;margin:12px 0 0;overflow-wrap:anywhere}
 .admin-full-preview dt{color:#bca66e;text-transform:capitalize;font-size:.78rem;font-weight:700}
 .admin-full-preview dd{margin:0;color:#e8e8e8;font-size:.82rem;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* Secure admin gate and pending-request alert centre */
+.admin-locked{background:#08090c!important;min-height:100vh}
+.admin-locked .admin-topbar,.admin-locked .admin-layout{display:none!important}
+.admin-access-gate{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 20%,rgba(215,170,69,.13),transparent 55%),#08090c;color:#f5f1e8}
+.admin-access-card{width:min(100%,520px);padding:30px;border:1px solid rgba(220,178,78,.3);border-radius:22px;background:#111318;box-shadow:0 24px 70px rgba(0,0,0,.4)}
+.admin-access-card>b{color:#e4bd63;letter-spacing:.18em;font-size:.78rem}
+.admin-access-card h1{margin:18px 0 8px}
+.admin-access-card p{color:#b7b4ac;line-height:1.6;margin-bottom:22px}
+.admin-notifications{margin:18px 0;border:1px solid rgba(220,178,78,.26);background:linear-gradient(145deg,rgba(220,178,78,.07),rgba(255,255,255,.02))}
+.admin-notification-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px}
+.admin-notification-head h2{font-size:1.1rem;margin:4px 0}
+#adminUnreadCount{display:inline-grid;place-items:center;min-width:23px;height:23px;padding:0 6px;border-radius:99px;background:#d9ad4f;color:#17120a;font-size:.78rem}
+.admin-notification-item{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 2px;border-top:1px solid rgba(255,255,255,.08)}
+.admin-notification-item.unread{border-left:3px solid #d9ad4f;padding-left:12px}
+.admin-notification-item p{margin:4px 0;color:#aaa}
+.admin-notification-item small{color:#c6a85f}
+.admin-notification-item.read{opacity:.7}
+@media(max-width:600px){.admin-notification-head{align-items:flex-start;flex-direction:column}.admin-notification-item{align-items:flex-start;flex-direction:column}.admin-access-card{padding:24px}}
