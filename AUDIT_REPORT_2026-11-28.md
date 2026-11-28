@@ -27,7 +27,7 @@
 - Supabase storage policies show public read only for `acadex-media`; Connect media is restricted to conversation members or owners. Do not place private student documents in the public media bucket.
 
 ## Outstanding work — do not mark complete
-1. Enable Supabase leaked-password protection in Authentication → Password Security. This is a dashboard setting and was not changed by this audit.
+1. Leaked-password protection is unavailable on the current Supabase Free plan (Pro and above only). Do not upgrade or change billing without approval. Free-plan mitigation: review Authentication → Sign In / Providers → Email and set a minimum password length of at least 8 characters plus stronger character requirements, if those controls are available.
 2. Performance advisor reports 46 RLS policies that call auth functions per row. These require careful policy-by-policy review and test coverage before rewriting.
 3. Continue extracting ACADEX Connect in stages: directory/search, feed/posts/media, communities/reactions/comments, then shared UI/service helpers.
 4. The root `app.js` remains a large monolithic file. Several module route files currently redirect back to the shared shell; they are not yet independent frontends.
