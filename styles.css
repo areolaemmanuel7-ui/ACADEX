@@ -157,3 +157,27 @@ footer{border-color:#293444}
 .admin-notification-item small{color:#c6a85f}
 .admin-notification-item.read{opacity:.7}
 @media(max-width:600px){.admin-notification-head{align-items:flex-start;flex-direction:column}.admin-notification-item{align-items:flex-start;flex-direction:column}.admin-access-card{padding:24px}}
+
+
+/* ACADEX mobile input, media picker and universal action polish */
+.connect-composer,.connect-composer *{pointer-events:auto}
+.connect-composer{position:relative;isolation:isolate;z-index:1}
+.connect-composer textarea,#studentSearch,#chatForm textarea{display:block;width:100%;min-height:48px;padding:14px 15px;color:#f2f5f9;background:#0b1119;border:1px solid #536176;border-radius:12px;font-size:16px;line-height:1.5;opacity:1;-webkit-appearance:none;appearance:none;-webkit-user-select:text;user-select:text;touch-action:manipulation}
+.connect-composer textarea{min-height:120px;resize:vertical}
+.connect-composer textarea:focus,#studentSearch:focus,#chatForm textarea:focus{outline:2px solid #e6b957;outline-offset:2px;border-color:#e6b957;box-shadow:0 0 0 4px #e6b95720}
+.connect-compose-label{display:block;margin-bottom:10px;color:#f2d48b;font-weight:700}
+.connect-compose-hint{color:#aeb9c7;font-size:12px}
+.media-picker-label{display:flex;flex-direction:column;gap:8px;margin:14px 0;padding:15px;border:1px dashed #806638;border-radius:12px;background:#171b22;color:#f1d38a;font-weight:700;cursor:pointer}
+.media-picker-label input{display:block;width:100%;max-width:100%;padding:9px;color:#e7eaf0;background:#0b1119;border:1px solid #344255;border-radius:8px;font-size:13px}
+.media-picker-label small{color:#aeb9c7;font-weight:400;line-height:1.5}
+.media-document{display:block;padding:12px;border:1px solid #665633;border-radius:9px;margin:8px 0}
+.live-user-counter{display:flex;align-items:center;gap:8px;margin-top:15px;color:#c2cad5;font-size:12px}
+.live-user-counter strong{color:#f2d48b;font-size:19px;font-variant-numeric:tabular-nums}
+button:not(.module-card):not(.modal-close){-webkit-tap-highlight-color:transparent}
+button:focus-visible,.btn:focus-visible{outline:2px solid #f2d48b;outline-offset:3px}
+.auth-switch button,#authSwitch button{color:#f2d48b;background:#1b2029;border:1px solid #68552f;border-radius:8px;padding:8px 12px;font-weight:700}
+.account .btn,.hero .btn,.bottom-cta .btn,.workspace .btn,.modal .btn{color:#f7f2e8}
+.btn.gold{color:#17140d!important}
+.btn.outline{color:#f2d48b!important;background:#171d27!important;border:1px solid #76613a!important}
+.btn.outline:hover{background:#282a2a!important;border-color:#e6b957!important}
+@media(max-width:700px){.connect-composer textarea,#studentSearch,#chatForm textarea{font-size:16px!important;min-height:52px}.media-picker-label{padding:12px}.live-user-counter{flex-wrap:wrap}}
