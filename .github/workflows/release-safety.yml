@@ -26,6 +26,39 @@ jobs:
           node --check connect.js
           node --check modules/connect/private-chat.js
           node --check sw.js
+      - name: Validate local scripts and offline cache files
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          for (const htmlFile of ['index.html', 'admin.html']) {
+            const html = fs.readFileSync(htmlFile, 'utf8');
+            for (const match of html.matchAll(/<script\\b[^>]*\\bsrc=["']([^"']+)["']/gi)) {
+              const src = match[1];
+              if (/^(https?:)?\\/\\//i.test(src)) continue;
+              const local = src.split('?')[0].split('#')[0].replace(/^\\.\\//, '');
+              if (!fs.existsSync(path.resolve(path.dirname(htmlFile), local))) {
+                throw new Error(`Missing local script ${src} referenced by ${htmlFile}`);
+              }
+            }
+          }
+          const sw = fs.readFileSync('sw.js', 'utf8');
+          const list = sw.match(/const FILES=\\[([^\\]]*)\\]/);
+          if (!list) throw new Error('Could not read service-worker offline file list.');
+          for (const match of list[1].matchAll(/['"]([^'"]+)['"]/g)) {
+            const file = match[1];
+            if (file === './') continue;
+            if (!fs.existsSync(file.replace(/^\\.\\//, ''))) {
+              throw new Error(`Missing service-worker cache file: ${file}`);
+            }
+          }
+          const index = fs.readFileSync('index.html', 'utf8');
+          if (index.indexOf('modules/connect/private-chat.js') > index.indexOf('app.js?v=')) {
+            throw new Error('Connect chat module must load before app.js.');
+          }
+          JSON.parse(fs.readFileSync('maintenance.json', 'utf8'));
+          console.log('Local script references, offline cache paths, Connect load order, and maintenance JSON are valid.');
+          NODE
       - name: Check app and service-worker versions match
         run: |
           node <<'NODE'
