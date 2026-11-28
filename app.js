@@ -27,8 +27,8 @@ async function loadReferralRewards(){
  $('moduleContent').innerHTML='<p class="empty">Loading your rewards dashboard…</p>';
  const [codeRes,refRes,pointRes,leaderRes]=await Promise.all([
   db.from('acadex_referral_codes').select('code').eq('user_id',user.id).maybeSingle(),
-  db.from('acadex_referrals').select('id,status,created_at,verified_at').eq('inviter_id',user.id).order('created_at',{ascending:false}).limit(200),
-  db.from('acadex_referral_points').select('points,description,created_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(30),
+  db.from('acadex_referrals').select('id,status,created_at,verified_at').eq('inviter_id',user.id).order('created_at',{ascending:false}).limit(1000),
+  db.from('acadex_referral_points').select('points,description,created_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(1000),
   db.rpc('get_acadex_referral_leaderboard')
  ]);
  const err=codeRes.error||refRes.error||pointRes.error;
