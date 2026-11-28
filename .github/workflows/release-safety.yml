@@ -48,7 +48,8 @@ jobs:
           for (const match of list[1].matchAll(/['"]([^'"]+)['"]/g)) {
             const file = match[1];
             if (file === './') continue;
-            if (!fs.existsSync(file.replace(/^\.\//, ''))) {
+            const local = file.split('?')[0].split('#')[0].replace(/^\.\//, '');
+            if (!fs.existsSync(local)) {
               throw new Error(`Missing service-worker cache file: ${file}`);
             }
           }
