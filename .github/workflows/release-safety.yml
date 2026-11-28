@@ -53,7 +53,9 @@ jobs:
             }
           }
           const index = fs.readFileSync('index.html', 'utf8');
-          if (index.indexOf('modules/connect/private-chat.js') > index.indexOf('app.js?v=')) {
+          const connectScript = index.indexOf('modules/connect/private-chat.js');
+          const appScript = index.indexOf('app.js?v=');
+          if (connectScript < 0 || appScript < 0 || connectScript > appScript) {
             throw new Error('Connect chat module must load before app.js.');
           }
           JSON.parse(fs.readFileSync('maintenance.json', 'utf8'));
