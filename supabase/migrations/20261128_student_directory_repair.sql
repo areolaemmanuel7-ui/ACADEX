@@ -74,3 +74,6 @@ create index if not exists acadex_profiles_verified_username_idx
 create index if not exists acadex_profiles_verified_full_name_idx
   on public.profiles (lower(full_name))
   where verification_status = 'verified' and full_name is not null;
+
+-- Username is an intentionally public profile field used for @mentions and author labels.
+grant select (username) on public.profiles to authenticated;
