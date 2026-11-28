@@ -146,3 +146,14 @@ body.profile-incomplete footer{display:none!important}
 .verification-pending{border:1px solid rgba(219,177,77,.42);background:linear-gradient(135deg,rgba(219,177,77,.1),rgba(255,255,255,.025));padding:20px;border-radius:16px;margin:14px 0}
 .verification-pending h3{margin:5px 0 9px;color:#edcc82}
 .verification-pending p{line-height:1.6}
+
+
+/* 3.2.9 global brand consistency: module accent colours never recolour primary actions */
+body[data-module] .content-card .btn.gold,
+body[data-module] .mx-tabs button,
+body[data-module] .mx-advanced button,
+body[data-module] button:not(.mention-link){
+  background:linear-gradient(135deg,#f5d889 0%,#e8b84b 55%,#d39a2e 100%)!important;
+  border-color:#d8a83f!important;color:#17140d!important;
+}
+body[data-module] .mx-tabs button.active{background:linear-gradient(135deg,#ffe8a8,#edbd50)!important;color:#17140d!important}
