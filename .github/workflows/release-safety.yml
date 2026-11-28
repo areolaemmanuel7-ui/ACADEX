@@ -31,8 +31,8 @@ jobs:
           const fs = require('node:fs');
           const html = fs.readFileSync('index.html', 'utf8');
           const sw = fs.readFileSync('sw.js', 'utf8');
-          const appVersion = html.match(/app\\.js\\?v=([0-9]+\\.[0-9]+\\.[0-9]+)/)?.[1];
-          const cacheVersion = sw.match(/acadex-([0-9]+\\.[0-9]+\\.[0-9]+)/)?.[1];
+          const appVersion = html.match(/app\.js\?v=([0-9]+\.[0-9]+\.[0-9]+)/)?.[1];
+          const cacheVersion = sw.match(/acadex-([0-9]+\.[0-9]+\.[0-9]+)/)?.[1];
           if (!appVersion || !cacheVersion) {
             console.error('Could not detect app.js or service-worker cache version.');
             process.exit(1);
