@@ -9,15 +9,22 @@ const requiredProfileFields=[
 function profileMissing(p){return requiredProfileFields.filter(([k])=>!String(p?.[k]||'').trim()||(k==='username'&&!/^[a-z0-9_]{3,20}$/.test(String(p?.username||'')))).map(([,label])=>label)}
 function profileIsComplete(p){return profileMissing(p).length===0}
 function closeProfileGate(){document.body.classList.remove('profile-incomplete');document.getElementById('profileCompletionGate')?.remove()}
+function profileDraftKey(){return 'acadex_profile_draft_'+(user?.id||'guest')}
+function readProfileDraft(){try{return JSON.parse(localStorage.getItem(profileDraftKey())||'{}')}catch{return {}}}
+function saveProfileDraft(form){if(!user||!form)return;try{const data={};for(const key of ['full_name','username','university','faculty','department','course_of_study','academic_level'])data[key]=String(form.elements[key]?.value||'');localStorage.setItem(profileDraftKey(),JSON.stringify(data))}catch{}}
+function clearProfileDraft(){try{localStorage.removeItem(profileDraftKey())}catch{}}
 function showProfileGate(){
  if(!user)return;
  document.body.classList.add('profile-incomplete');
  let gate=document.getElementById('profileCompletionGate');
  if(!gate){gate=document.createElement('section');gate.id='profileCompletionGate';gate.setAttribute('role','dialog');gate.setAttribute('aria-modal','true');document.body.appendChild(gate)}
- const p=profile||{};
+ const p={...(profile||{}),...readProfileDraft()};
  gate.innerHTML='<div class="profile-gate-panel"><div class="profile-gate-brand">ACADEX</div><p class="eyebrow">ACCOUNT SETUP REQUIRED</p><h1>Complete your student profile</h1><p class="profile-gate-intro">Your profile must be complete before you can enter ACADEX or submit for student verification. Your username is your public <b>@tag</b>.</p><form id="profileGateForm" class="profile-gate-form"><label>Full name<input name="full_name" required maxlength="100" value="'+esc(p.full_name||user.user_metadata?.full_name||'')+'" autocomplete="name"></label><label>Username tag<div class="handle-input"><span>@</span><input name="username" required minlength="3" maxlength="20" pattern="[a-zA-Z0-9_]{3,20}" placeholder="your_username" value="'+esc(p.username||'')+'" autocomplete="username"></div><small>3–20 letters, numbers or underscores. The @ is displayed automatically.</small></label><label>Institution<input name="university" required value="'+esc(p.university||'')+'"></label><label>Faculty<input name="faculty" required value="'+esc(p.faculty||'')+'"></label><label>Department<input name="department" required value="'+esc(p.department||'')+'"></label><label>Course of study<input name="course_of_study" required value="'+esc(p.course_of_study||'')+'"></label><label>Academic level<input name="academic_level" required value="'+esc(p.academic_level||'')+'" placeholder="e.g. ND2, 300 Level"></label><p id="profileGateMessage" class="profile-gate-message"></p><button class="btn gold profile-gate-submit" type="submit">Save profile and enter ACADEX</button><button class="profile-gate-logout" type="button" id="profileGateLogout">Sign out</button></form></div>';
  const form=gate.querySelector('#profileGateForm');
+ form.addEventListener('input',()=>saveProfileDraft(form));
+ form.addEventListener('change',()=>saveProfileDraft(form));
  form.addEventListener('submit',saveProfileGate);
+ if(Object.keys(readProfileDraft()).length===0)saveProfileDraft(form);
  gate.querySelector('#profileGateLogout').addEventListener('click',()=>db.auth.signOut());
 }
 async function saveProfileGate(e){
@@ -30,6 +37,7 @@ async function saveProfileGate(e){
   const row={id:user.id,email:user.email,full_name:String(fd.get('full_name')||'').trim(),username,university:String(fd.get('university')||'').trim(),faculty:String(fd.get('faculty')||'').trim(),department:String(fd.get('department')||'').trim(),course_of_study:String(fd.get('course_of_study')||'').trim(),academic_level:String(fd.get('academic_level')||'').trim(),updated_at:new Date().toISOString()};
   const missing=profileMissing(row);if(missing.length)throw Error('Complete all required fields: '+missing.join(', ')+'.');
   const {error}=await db.from('profiles').upsert(row,{onConflict:'id'});if(error){if(error.code==='23505')throw Error('That @username is already in use. Choose another.');throw error}
+  clearProfileDraft();
   await refreshShell();
   if(profileIsComplete(profile)){toast('Profile completed. Welcome to ACADEX.');if(current)loadModule(current)}
  }catch(err){message.textContent=err.message||'Could not save your profile.'}
