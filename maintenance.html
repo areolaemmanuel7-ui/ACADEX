@@ -4,35 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090909">
-<title>ACADEX — Scheduled Upgrade</title>
+<title>ACADEX — Returning to the platform</title>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 50% 0,#30240d 0,#111 42%,#070707 100%);color:#f5f2e9;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}.panel{width:min(100%,620px);padding:clamp(26px,6vw,54px);border:1px solid #6d5524;border-radius:24px;background:#0d0d0df2;box-shadow:0 25px 90px #0009;text-align:center}.brand{font-weight:900;letter-spacing:.16em;font-size:13px;color:#f1c96b}.brand span{color:#fff}.symbol{width:76px;height:76px;margin:30px auto 22px;border:1px solid #8d6a2d;border-radius:22px;display:grid;place-items:center;color:#e7bd5a;font-size:34px;animation:pulse 2s ease-in-out infinite}@keyframes pulse{50%{transform:rotate(8deg) scale(1.05);box-shadow:0 0 30px #d9a83a22}}.eyebrow{font-size:10px;letter-spacing:.2em;color:#c8a95e;font-weight:800}h1{font-size:clamp(27px,6vw,42px);line-height:1.12;margin:12px 0 14px}p{color:#b8b5ad;line-height:1.7;margin:0 auto;max-width:440px}.timebox{margin:28px auto 20px;padding:18px;border:1px solid #40351f;border-radius:14px;background:#17140e;max-width:390px}.timebox small{display:block;color:#b8a56f;text-transform:uppercase;letter-spacing:.12em;font-size:9px;font-weight:800}.timebox strong{display:block;font-size:clamp(25px,5vw,34px);margin:8px 0;color:#f3d27d}.timebox span{font-size:12px;color:#aaa}.countdown{font-variant-numeric:tabular-nums;font-size:13px;color:#e8d5a2;margin-top:8px}.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}button,a{border-radius:9px;padding:12px 18px;font:inherit;font-size:12px;font-weight:800;text-decoration:none;cursor:pointer}.primary{border:0;background:#e3b84e;color:#17120a}.secondary{border:1px solid #51452d;background:transparent;color:#e8d9b2}.foot{margin-top:30px;font-size:10px;color:#777;letter-spacing:.06em}@media(max-width:420px){.panel{padding:28px 20px}.symbol{margin-top:22px}}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#090909;color:#f5f2e9;font-family:system-ui,sans-serif}.panel{width:min(100%,520px);padding:38px;border:1px solid #6d5524;border-radius:18px;background:#111;text-align:center}.brand{font-weight:900;letter-spacing:.16em;color:#f1c96b}h1{font-size:clamp(26px,6vw,38px)}p{color:#bbb;line-height:1.7}.primary{display:inline-block;margin-top:16px;border:0;border-radius:9px;padding:13px 20px;background:#e3b84e;color:#17120a;font-weight:800;text-decoration:none}
 </style>
 </head>
 <body>
 <main class="panel">
-<div class="brand">ACA<span>DEX</span></div>
-<div class="symbol" aria-hidden="true">✦</div>
-<div class="eyebrow">A BETTER CAMPUS EXPERIENCE IS ON THE WAY</div>
-<h1>Dearest User,<br>site is being upgraded.</h1>
-<p>We’re improving ACADEX to make your campus experience smoother, smarter and more reliable. The platform will be back shortly.</p>
-<section class="timebox" aria-live="polite">
-<small>PLEASE CHECK BACK AT</small>
-<strong id="checkback">7:00 PM</strong>
-<span id="date">Today · West Africa Time (WAT)</span>
-<div class="countdown" id="countdown">We’ll be back as soon as the upgrade is complete.</div>
-</section>
-<p id="extra">Thank you for your patience and for being part of ACADEX.</p>
-<div class="actions"><button class="primary" onclick="location.reload()">Check again</button><a class="secondary" href="https://github.com/areolaemmanuel7-ui/ACADEX">Upgrade updates</a></div>
-<div class="foot">EVERYTHING CAMPUS. ONE ECOSYSTEM.</div>
+<div class="brand">ACADEX</div>
+<h1>Returning you to ACADEX</h1>
+<p>The platform is open. If you are seeing this page, your browser may still have an older maintenance screen saved.</p>
+<a class="primary" href="./">Open ACADEX</a>
 </main>
 <script>
-const fallback='2026-11-28T19:00:00+01:00';
-let target=new Date(fallback);
-function render(){const now=new Date(),diff=target-now;document.getElementById('countdown').textContent=diff>0?'Estimated return in '+Math.floor(diff/3600000)+'h '+Math.floor(diff%3600000/60000)+'m':'The estimated checkback time has arrived. Please check again.'}
-fetch('./maintenance.json?check='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(m=>{if(m.checkback){const d=new Date(m.checkback);if(!isNaN(d))target=d}if(m.message)document.getElementById('extra').textContent=m.message;document.getElementById('checkback').textContent=new Intl.DateTimeFormat('en-NG',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:'Africa/Lagos'}).format(target);document.getElementById('date').textContent=new Intl.DateTimeFormat('en-NG',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Lagos'}).format(target)+' · West Africa Time (WAT)';render()}).catch(render);
-setInterval(render,30000);
-setInterval(()=>fetch('./maintenance.json?check='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(m=>{if(!m.enabled)location.replace('./')}),60000);
+(async()=>{
+  try {
+    const response=await fetch('./maintenance.json?release='+Date.now(),{cache:'no-store'});
+    if(response.ok){
+      const status=await response.json();
+      if(status.enabled!==true){location.replace('./?release='+Date.now());return;}
+    }
+  } catch(error) {}
+  // Keep a working route back to the public homepage even if the status file is temporarily unavailable.
+  document.querySelector('.primary').textContent='Return to ACADEX';
+})();
 </script>
 </body>
 </html>
