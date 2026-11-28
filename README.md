@@ -1,4 +1,4 @@
-# ACADEX 3.2.7 — Everything Campus. One Ecosystem.
+# ACADEX 3.2.8 — Everything Campus. One Ecosystem.
 
 ACADEX is a mobile-first campus platform hosted as a static GitHub Pages frontend and powered by one Supabase project for shared student authentication and database services.
 
