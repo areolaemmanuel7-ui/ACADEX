@@ -136,11 +136,13 @@ function browserNotice(title,body,moduleKey='connect',tag='acadex-'+moduleKey){
  navigator.serviceWorker?.getRegistration().then(reg=>{if(reg)return reg.showNotification(title,{body,tag,data:{module:moduleKey},renotify:false});return new Notification(title,{body,tag})}).catch(()=>{try{new Notification(title,{body,tag})}catch{}});
 }
 function addNotificationControl(){
- if(document.getElementById('acadexBrowserNoticeBtn'))return;
+ const existing=document.getElementById('acadexBrowserNoticeBtn');
+ if('Notification'in window&&Notification.permission==='granted'){existing?.remove();return}
+ if(existing)return;
  const host=document.querySelector('header .header-actions,header .nav-actions,.topbar .header-actions,.topbar,.site-header')||document.querySelector('header');
  if(!host)return;
  const b=document.createElement('button');b.type='button';b.id='acadexBrowserNoticeBtn';b.className='btn outline small';b.textContent='Enable notifications';b.setAttribute('aria-label','Enable ACADEX browser notifications');
- b.addEventListener('click',async()=>{if(!('Notification'in window)){toast('This browser does not support notifications.');return}try{const permission=await Notification.requestPermission();if(permission==='granted'){b.textContent='Notifications enabled';toast('ACADEX browser notifications enabled.');browserNotice('ACADEX notifications enabled','You will receive alerts for messages and new publications.','connect','acadex-enabled');stopAcadexBrowserNotifications();startAcadexBrowserNotifications()}else toast('Notifications are blocked. Allow them in your browser site settings.')}catch(e){toast('Could not enable notifications in this browser.')}});
+ b.addEventListener('click',async()=>{if(!('Notification'in window)){toast('This browser does not support notifications.');return}try{const permission=await Notification.requestPermission();if(permission==='granted'){b.remove();toast('ACADEX browser notifications enabled.');browserNotice('ACADEX notifications enabled','You will receive alerts for messages and new publications.','connect','acadex-enabled');stopAcadexBrowserNotifications();startAcadexBrowserNotifications()}else toast('Notifications are blocked. Allow them in your browser site settings.')}catch(e){toast('Could not enable notifications in this browser.')}});
  host.appendChild(b);
 }
 async function startAcadexBrowserNotifications(){
