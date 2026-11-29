@@ -1,6 +1,10 @@
-# ACADEX 3.2.8 — Everything Campus. One Ecosystem.
+# ACADEX 3.2.31 — Everything Campus. One Ecosystem.
 
 ACADEX is a mobile-first campus platform hosted as a static GitHub Pages frontend and powered by one Supabase project for shared student authentication and database services.
+
+## Latest operational update — 29 November 2026
+
+The pending-request admin notification trigger has been repaired and verified with a temporary test request. See [AUDIT_REPORT_2026-11-29.md](AUDIT_REPORT_2026-11-29.md) and migration [20261129073849_acadex_fix_admin_pending_notification_concat.sql](supabase/migrations/20261129073849_acadex_fix_admin_pending_notification_concat.sql) for the change and verification record.
 
 ## Nine module workspaces
 
