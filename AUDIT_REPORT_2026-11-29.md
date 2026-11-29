@@ -40,6 +40,9 @@ This verifies the database trigger path. There was no real pending request avail
 - Performance Advisor continues to report legacy RLS initialization-plan and multiple-permissive-policy warnings, plus unused indexes. These need a separate policy-by-policy review; no bulk policy changes were made.
 - Complete authenticated mobile smoke tests with separate student and administrator accounts, including a real pending verification request and the Control Centre realtime panel.
 
+
+- Repository record commit `d900c94ddda55e6dbf5427e44a11002c2fece64c` added this audit and the migration SQL. Its GitHub Pages deployment (`46239319086`) and release-safety check (`46239319420`) both completed successfully; this repository commit did not change frontend application code.
+
 ## Record
 - **Proposed:** Repair the broken notification title expression without changing recipients, RLS, or existing module workflows.
 - **Changed:** One additive Supabase function-replacement migration; migration SQL recorded in `supabase/migrations/`.
