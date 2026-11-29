@@ -17,15 +17,15 @@
   }
   async function loadConversationMessages(id){
    refresh();const box=$('chatMessages');if(!box||!user)return;
-   const {data,error}=await db.from('connect_messages').select('id,sender_id,body,message_type,created_at').eq('conversation_id',id).is('deleted_at',null).order('created_at',{ascending:true}).limit(100);
+   const {data,error}=await db.from('connect_messages').select('id,sender_id,body,message_type,created_at').eq('conversation_id',id).is('deleted_at',null).order('created_at',{ascending:false}).limit(100);
    if(error){box.innerHTML='<p class="connect-error">Messages could not load: '+esc(error.message)+'</p>';throw error}
-   const msgIds=(data||[]).map(m=>m.id),at=msgIds.length?await db.from('connect_message_attachments').select('message_id,object_path,bucket_id,original_name,mime_type').in('message_id',msgIds):{data:[],error:null};
+   const messages=(data||[]).slice().reverse(),msgIds=messages.map(m=>m.id),at=msgIds.length?await db.from('connect_message_attachments').select('message_id,object_path,bucket_id,original_name,mime_type').in('message_id',msgIds):{data:[],error:null};
    if(at.error)console.warn('Message attachment records unavailable:',at.error.message);
-   const att=Object.fromEntries((at.data||[]).map(a=>[a.message_id,a])),ids=[...new Set((data||[]).map(m=>m.sender_id))],handles=[...new Set((data||[]).flatMap(m=>(String(m.body||'').match(/@[a-z0-9_]{3,20}/gi)||[]).map(v=>v.slice(1).toLowerCase())))];
+   const att=Object.fromEntries((at.data||[]).map(a=>[a.message_id,a])),ids=[...new Set(messages.map(m=>m.sender_id))],handles=[...new Set(messages.flatMap(m=>(String(m.body||'').match(/@[a-z0-9_]{3,20}/gi)||[]).map(v=>v.slice(1).toLowerCase())))];
    const pr=ids.length?await db.from('profiles').select('id,full_name,username').in('id',ids):{data:[],error:null};if(pr.error)console.warn('Message sender names unavailable:',pr.error.message);
    const tagged=handles.length?await db.from('profiles').select('id,full_name,username').in('username',handles):{data:[],error:null};if(tagged.error)console.warn('Message mention names unavailable:',tagged.error.message);
    const people=[...new Map([...(pr.data||[]),...(tagged.data||[])].map(p=>[p.id,p])).values()],names=Object.fromEntries(people.map(p=>[p.id,p.full_name||p.username||'Student'])),byHandle=Object.fromEntries(people.filter(p=>p.username).map(p=>[p.username.toLowerCase(),p]));
-   const cards=await Promise.all((data||[]).map(async m=>{
+   const cards=await Promise.all(messages.map(async m=>{
     let media='';const a=att[m.id];if(a){const signed=await db.storage.from(a.bucket_id||'acadex-connect-media').createSignedUrl(a.object_path,3600),url=signed.data?.signedUrl;if(signed.error)console.warn('Private attachment could not be signed:',signed.error.message);if(url)media=a.mime_type?.startsWith('image/')?'<img class="chat-attachment" loading="lazy" src="'+esc(url)+'" alt="Shared image">':a.mime_type?.startsWith('video/')?'<video class="chat-attachment" controls preload="metadata" src="'+esc(url)+'"></video>':'<a class="text-link" href="'+esc(url)+'" target="_blank" rel="noopener">Open '+esc(a.original_name||'attachment')+'</a>'}
     const body=esc(m.body||'').replace(/@([a-z0-9_]{3,20})/gi,(match,handle)=>{const target=byHandle[handle.toLowerCase()];return target?'<button type="button" class="mention-link" data-startchat="'+target.id+'" data-name="'+esc(safeName(target.full_name||target.username))+'">@'+esc(target.username)+'</button>':match});
     return '<article class="chat-bubble '+(m.sender_id===user.id?'mine':'')+'"><small>'+esc(names[m.sender_id]||'Student')+' · '+esc(new Date(m.created_at).toLocaleTimeString())+'</small><p>'+body+'</p>'+media+'</article>';
