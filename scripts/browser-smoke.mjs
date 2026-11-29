@@ -38,21 +38,6 @@ try {
     deviceScaleFactor: device === 'desktop' ? 1 : 2
   });
   const page = await context.newPage();
-  // Keep browser smoke tests deterministic: the database is verified separately
-  // and this suite tests the deployed frontend shell without cross-site tracking/CORS noise.
-  await page.route('https://*.supabase.co/**', route => {
-    const url = route.request().url();
-    if (url.includes('/rest/v1/rpc/get_acadex_user_count')) {
-      return route.fulfill({ status: 200, contentType: 'application/json', body: '8' });
-    }
-    if (url.includes('/rest/v1/')) {
-      return route.fulfill({ status: 200, contentType: 'application/json', body: '[]' });
-    }
-    if (url.includes('/auth/v1/')) {
-      return route.fulfill({ status: 200, contentType: 'application/json', body: '{}' });
-    }
-    return route.fulfill({ status: 200, contentType: 'application/json', body: '{}' });
-  });
   const pageErrors = [];
   page.on('pageerror', error => pageErrors.push(error.message));
 
