@@ -56,6 +56,7 @@ try {
     if (!heading?.trim()) throw new Error('Module title did not render for ' + key);
     await page.locator('#backHome').click();
     await page.locator('#ecosystem').waitFor({ state: 'visible', timeout: 10000 });
+    if (new URL(page.url()).searchParams.has('module')) throw new Error('Back navigation left a module route in the URL: ' + page.url());
   }
 
   await page.locator('[data-auth="login"]').first().click();
