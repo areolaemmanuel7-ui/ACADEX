@@ -64,6 +64,11 @@ try {
   const email = page.locator('#email');
   await email.focus();
   if (!(await email.evaluate(el => document.activeElement === el))) throw new Error('Login email field cannot receive focus.');
+  if (await page.locator('#adminNavLink').isVisible()) throw new Error('Guest account can see the Admin navigation link.');
+  const adminResponse = await page.goto('http://127.0.0.1:4173/admin.html', { waitUntil: 'domcontentloaded', timeout: 45000 });
+  if (!adminResponse?.ok()) throw new Error('Admin route did not return HTTP 200.');
+  await page.locator('#adminAccessGate').waitFor({ state: 'visible', timeout: 15000 });
+  if (!(await page.locator('#adminAccessMessage').textContent()).includes('Sign in with an administrator account')) throw new Error('Admin route did not deny guest access clearly.');
 
   if (protectedApiRequests.length) throw new Error('Guest session attempted protected database access: ' + protectedApiRequests.join(' | '));
   if (pageErrors.length) throw new Error('Browser runtime errors:\\n' + pageErrors.join('\\n---\\n'));
