@@ -1,4 +1,6 @@
-# ACADEX 3.2.31 — Everything Campus. One Ecosystem.
+# ACADEX — Everything Campus. One Ecosystem.
+
+> Modular rebuild in progress on `refactor/full-modular-rebuild`; production remains on `main` until the full test matrix passes.
 
 ACADEX is a mobile-first campus platform hosted as a static GitHub Pages frontend and powered by one Supabase project for shared student authentication and database services.
 
@@ -6,7 +8,7 @@ ACADEX is a mobile-first campus platform hosted as a static GitHub Pages fronten
 
 The pending-request admin notification trigger has been repaired and verified with a temporary test request. See [AUDIT_REPORT_2026-11-29.md](AUDIT_REPORT_2026-11-29.md) and migration [20261129073849_acadex_fix_admin_pending_notification_concat.sql](supabase/migrations/20261129073849_acadex_fix_admin_pending_notification_concat.sql) for the change and verification record.
 
-## Nine module workspaces
+## Ten module workspaces
 
 1. **Opportunity Hub** — jobs, internships, scholarships and career opportunities.
 2. **Academic Library** — notes, research resources, course materials and worldwide book discovery.
@@ -17,8 +19,9 @@ The pending-request admin notification trigger has been repaired and verified wi
 7. **Student Profiles** — shared identity, academic profile, portfolio basics and admin-reviewed verification status.
 8. **Campus Voting & Elections** — election creation, candidate nominations, admin approval and one-vote ballots.
 9. **ACADEX Connect** — campus feed, image/video posts, comments, reactions, reports, public communities, private direct chats and private media attachments.
+10. **ACADEX Rewards** — referral links, verified invitations, points and campus growth.
 
-The current production frontend is a single responsive application shell with query-based module workspaces (`?module=<key>`), not nine independently deployed frontends yet. All modules use the same Supabase Auth identity and preserve existing module-specific tables. Verified-student access is enforced both in the application and with restrictive Supabase Row Level Security policies on the nine module workspaces and their supporting Connect, event and election tables. Complete profiles that are awaiting review can access their profile/verification screen but cannot use the other student modules. When an administrator approves a profile, a realtime profile update unlocks the modules without requiring a new account.
+The current production frontend is a single responsive application shell with query-based module workspaces (`?module=<key>`), not ten independently deployed frontends yet. All modules use the same Supabase Auth identity and preserve existing module-specific tables. Verified-student access is enforced both in the application and with restrictive Supabase Row Level Security policies on the existing protected module workspaces and their supporting Connect, event and election tables. Complete profiles that are awaiting review can access their profile/verification screen but cannot use the other student modules. When an administrator approves a profile, a realtime profile update unlocks the modules without requiring a new account.
 
 ## Contact
 

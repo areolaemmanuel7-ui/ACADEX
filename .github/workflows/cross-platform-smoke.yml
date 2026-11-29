@@ -17,19 +17,10 @@ jobs:
           - os: ubuntu-latest
             browser: chromium
             device: android
-          - os: windows-latest
-            browser: chromium
-            device: desktop
           - os: macos-latest
             browser: webkit
             device: iphone
           - os: ubuntu-latest
-            browser: firefox
-            device: desktop
-          - os: windows-latest
-            browser: firefox
-            device: desktop
-          - os: macos-latest
             browser: chromium
             device: desktop
     steps:

@@ -1,0 +1,2 @@
+/* ACADEX module registry. Loaded before the application core and module entrypoints. */
+(function(w){'use strict';const state=w.ACADEX_MODULES=w.ACADEX_MODULES||{definitions:{},experiences:{},register:function(module){if(!module||!module.key)throw new Error('ACADEX module key is required');if(this.definitions[module.key])throw new Error('Duplicate ACADEX module: '+module.key);this.definitions[module.key]=module.definition;this.experiences[module.key]=module.experience||{};}};})(window);
