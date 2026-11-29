@@ -57,6 +57,7 @@ jobs:
           node --check config.js
           node --check sw.js
           node --check modules/connect/private-chat.js
+          node --check scripts/browser-smoke.mjs
       - name: Run route and responsive smoke tests
         env:
           ACADEX_BROWSER: ${{ matrix.browser }}
