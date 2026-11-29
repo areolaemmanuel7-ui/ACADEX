@@ -66,7 +66,7 @@ The rebuild is executed in this order so shared access control is stable before 
 - Removed duplicate delegated handling for the Back, Create and Sign out controls; the Back control now returns to the ecosystem deterministically.
 - Added a guest-state guard so unauthenticated visitors receive a sign-in prompt instead of issuing protected module-table requests.
 - Restored the missing Playwright browser smoke runner and added a quality workflow that checks JavaScript syntax, local asset references, all ten module registrations, script order, manifest validity and service-worker cache consistency.
-- Added Android, iPhone and desktop browser smoke coverage. These tests are still being exercised; a green syntax/static check is not equivalent to authenticated end-to-end approval.
+- Added Android, iPhone and desktop browser smoke coverage. The latest run passed all three targets, including all ten module workspaces, Back navigation, login-field focus, guest denial of protected REST access, and the guest Admin-page access gate. Syntax/static checks and release-safety checks also passed. This still does not replace authenticated end-to-end tests with student/admin test identities.
 
 **Production safety:** These changes remain on `refactor/full-modular-rebuild`. They have not been merged into `main` or deployed to the public site. The existing Supabase project, Auth users, tables, RLS policies, storage and Edge Functions have not been changed by this repair pass.
 
@@ -79,3 +79,6 @@ The existing Supabase project is `ACTIVE_HEALTHY`; the health advisor returned n
 - **Immediate Auth hardening:** enable leaked-password protection in Supabase Authentication → Password Security. This dashboard setting was not changed by the available project actions.
 - **Request audit:** the unauthenticated browser test was initially generating protected-table 401 responses. The guest guard was added; the latest log sample after that change showed no 401 requests in the most recent one-minute window. The stricter browser assertion now checks that guest sessions never request protected REST tables.
 
+
+- **Connect community RLS:** historical `42P17` recursion errors were observed on 28 November. Current `private.is_connect_community_member` and `private.is_connect_community_public` helpers are SECURITY DEFINER functions owned by the RLS-bypass database role; subsequent logs show 198 successful `connect_communities` reads and no later 500s in the 24-hour sample. No policy was weakened or changed during this pass.
+- **Pending-request notification trigger:** historical verification-request inserts failed because the trigger concatenated text with `+`. The current trigger uses `format(...)`; the corrective migration is already applied. No new trigger migration was made in this pass.
