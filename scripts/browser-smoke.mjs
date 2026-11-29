@@ -36,7 +36,7 @@ try {
   context = await browser.newContext({ ...options, serviceWorkers: 'block' });
   const page = await context.newPage();
   const pageErrors = [];
-  page.on('pageerror', error => pageErrors.push(error.stack || String(error)));
+  page.on('pageerror', error => pageErrors.push(JSON.stringify({name:error.name,message:error.message,stack:error.stack,ownProperties:Object.getOwnPropertyNames(error),details:error.details,hint:error.hint,code:error.code})));
 
   await new Promise(resolve => server.listen(4173, '127.0.0.1', resolve));
   const response = await page.goto('http://127.0.0.1:4173/', { waitUntil: 'domcontentloaded', timeout: 45000 });
