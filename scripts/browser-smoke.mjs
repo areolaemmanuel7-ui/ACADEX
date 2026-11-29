@@ -79,10 +79,21 @@ try {
   await page.unroute('**/ACADEX/');
 
   const privacy = await page.request.get(base + '/privacy.html');
-  const admin = await page.request.get(base + '/admin.html');
   assert.equal(privacy.status(), 200, 'Privacy page must be reachable');
-  assert.equal(admin.status(), 200, 'Admin page must be reachable');
-  assert.deepEqual(pageErrors, [], 'Browser runtime errors: ' + pageErrors.join('; '));
+
+  const adminPage = await context.newPage();
+  const adminPageErrors = [];
+  adminPage.on('pageerror', error => adminPageErrors.push(error.message));
+  const adminResponse = await adminPage.goto(base + '/admin.html', { waitUntil: 'domcontentloaded' });
+  assert.equal(adminResponse.status(), 200, 'Admin page must be reachable');
+  assert.equal(await adminPage.title(), 'ACADEX | Administration', 'Admin route must render the standalone administration page');
+  assert.equal(new URL(adminPage.url()).pathname.endsWith('/admin.html'), true, 'Admin route must not redirect to the homepage');
+  assert.equal(await adminPage.locator('.admin-main').count(), 1, 'Admin control centre markup must be present');
+  assert.equal(await adminPage.locator('#adminAccessGate').count(), 1, 'Admin access gate must be present');
+  assert.deepEqual(adminPageErrors, [], 'Admin browser runtime errors: ' + adminPageErrors.join('; '));
+  await adminPage.close();
+
+  assert.deepEqual(pageErrors, [], 'Homepage browser runtime errors: ' + pageErrors.join('; '));
 
   console.log('ACADEX smoke tests passed: ' + browserName + '/' + device + '; homepage, ten modules, assets, legal routes, and Terms fallback guard verified.');
   await context.close();
