@@ -49,6 +49,17 @@ try {
   assert.equal(await page.locator('#moduleGrid .module-card').count(), 10, 'All ten module cards must be present');
   assert.ok(await page.getByRole('heading', { name: /Your campus life/i }).count(), 'Homepage hero heading must be visible');
 
+  await page.locator('[data-auth="login"]').first().click();
+  assert.equal(await page.locator('#authModal').isVisible(), true, 'Login button must open the authentication modal');
+  assert.equal(await page.locator('#signupFields').isVisible(), false, 'Login mode must hide signup-only fields');
+  assert.equal(await page.locator('#email').isVisible(), true, 'Login email field must be visible');
+  await page.locator('#authModal [data-close]').click();
+
+  await page.locator('[data-auth="signup"]').first().click();
+  assert.equal(await page.locator('#authModal').isVisible(), true, 'Join button must open the authentication modal');
+  assert.equal(await page.locator('#signupFields').isVisible(), true, 'Signup mode must show profile fields');
+  await page.locator('#authModal [data-close]').click();
+
   const css = await page.request.get(base + '/styles.css');
   const app = await page.request.get(base + '/app.js');
   const config = await page.request.get(base + '/config.js');
