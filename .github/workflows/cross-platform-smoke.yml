@@ -1,0 +1,64 @@
+name: ACADEX cross-platform smoke tests
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, refactor/modular-architecture]
+  workflow_dispatch:
+
+jobs:
+  browser-smoke:
+    name: ${{ matrix.os }} · ${{ matrix.browser }} · ${{ matrix.device }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            browser: chromium
+            device: android
+          - os: windows-latest
+            browser: chromium
+            device: desktop
+          - os: macos-latest
+            browser: webkit
+            device: iphone
+          - os: ubuntu-latest
+            browser: firefox
+            device: desktop
+          - os: windows-latest
+            browser: firefox
+            device: desktop
+          - os: macos-latest
+            browser: chromium
+            device: desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: |
+          npm init -y
+          npm install --no-save playwright
+      - name: Install browser
+        shell: bash
+        run: |
+          if [ "${{ runner.os }}" = "Linux" ]; then
+            npx playwright install --with-deps "${{ matrix.browser }}"
+          else
+            npx playwright install "${{ matrix.browser }}"
+          fi
+      - name: Check JavaScript syntax
+        shell: bash
+        run: |
+          node --check app.js
+          node --check admin.js
+          node --check config.js
+          node --check sw.js
+          node --check modules/connect/private-chat.js
+      - name: Run route and responsive smoke tests
+        env:
+          ACADEX_BROWSER: ${{ matrix.browser }}
+          ACADEX_DEVICE: ${{ matrix.device }}
+        run: node scripts/browser-smoke.mjs
