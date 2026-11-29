@@ -320,34 +320,6 @@ document.addEventListener('submit',e=>{if(e.target.id==='communityForm')createCo
 document.addEventListener('click',e=>{if(e.target.id==='publishConnect')publishConnect().catch(err=>toast(err.message));if(e.target.id==='worldBookSearchBtn')searchWorldBooks().catch(err=>toast(err.message))});document.addEventListener('keydown',e=>{if(e.target.id==='worldBookSearch'&&e.key==='Enter')searchWorldBooks().catch(err=>toast(err.message))});
 if('serviceWorker' in navigator){navigator.serviceWorker.addEventListener('message',event=>{if(event.data?.type==='ACADEX_OPEN_MODULE'&&modules[event.data.module])openModule(event.data.module)})}
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('ACADEX offline support unavailable:',e));
-function bindAdminNavigation(){
- document.addEventListener('click',event=>{
-  const target=event.target;
-  const link=target&&typeof target.closest==='function'?target.closest('a[href="./admin.html"],a[href="admin.html"],#adminNavLink,#adminFooterLink,#adminAccountLink'):null;
-  if(!link)return;
-  event.preventDefault();
-  event.stopImmediatePropagation();
-  const destination=new URL('./admin.html',location.href).href;
-  (async()=>{
-   if(!db||!user){setAuth('login');toast('Sign in with your ACADEX administrator account first.');return}
-   try{
-    const [adminResult,moduleResult]=await Promise.all([
-     db.from('admin_users').select('role').eq('user_id',user.id).maybeSingle(),
-     db.from('acadex_module_admins').select('module_key').eq('user_id',user.id).limit(1)
-    ]);
-    if(adminResult.error)throw adminResult.error;
-    if(moduleResult.error)throw moduleResult.error;
-    const allowed=['super_admin','admin'].includes(adminResult.data?.role)||(moduleResult.data||[]).length>0;
-    if(!allowed){canAccessAdmin=false;toast('Access denied. This account is not assigned an administrator role.');return}
-    canAccessAdmin=true;
-    location.assign(destination);
-   }catch(error){
-    console.error('ACADEX admin navigation check failed:',error);
-    toast('Could not verify administrator access. Please retry when your connection is stable.');
-   }
-  })();
- },true);
-}
-bindAdminNavigation();
+
 init().catch(e=>{console.error(e);toast(e.message||'ACADEX could not start.')});
 })();
