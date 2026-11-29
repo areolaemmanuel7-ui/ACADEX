@@ -53,6 +53,28 @@ check('All ten modules register exactly once and have a user-facing experience',
   }
 });
 
+check('Shared core and profile services load before the app and expose stable contracts', () => {
+  const ordered = ['modules/admin/access.js','modules/core.js','modules/registry.js','modules/profiles/profile-service.js','modules/profiles/view.js','modules/profiles/index.js','modules/connect/private-chat.js','app.js'];
+  let last = -1;
+  for (const item of ordered) {
+    const next = html.indexOf(item);
+    assert.ok(next > last, 'Shared service load order incorrect at ' + item);
+    last = next;
+  }
+  const sandbox = { window: {}, console, CustomEvent: class CustomEvent { constructor(type, options) { this.type = type; this.detail = options?.detail; } } };
+  vm.runInNewContext(read('modules/core.js'), sandbox);
+  vm.runInNewContext(read('modules/profiles/profile-service.js'), sandbox);
+  const core = sandbox.window.ACADEX_CORE;
+  const profile = sandbox.window.ACADEX_PROFILE_SERVICE;
+  assert.equal(core.ready(), false);
+  assert.equal(profile.complete({full_name:'A Student',username:'student_1',university:'U',faculty:'F',department:'D',course_of_study:'C',academic_level:'300 Level'}), true);
+  assert.ok(profile.missing({}).length >= 7);
+  assert.equal(profile.normalizeUsername('@Student_1'), 'student_1');
+  core.bind({getDb:()=>({}),getUser:()=>({id:'test'})});
+  assert.equal(core.ready(), true);
+  assert.equal(core.user.id, 'test');
+});
+
 check('HTML loads registry, modules, chat helper, then application core', () => {
   const order = ['modules/registry.js', ...expected.map(k => 'modules/' + k + '/index.js'), 'modules/connect/private-chat.js', 'app.js'];
   let last = -1;
