@@ -44,6 +44,7 @@ try {
   const response = await page.goto('http://127.0.0.1:4173/', { waitUntil: 'domcontentloaded', timeout: 45000 });
   if (!response?.ok()) throw new Error('Landing page did not return HTTP 200.');
   await page.locator('#moduleGrid .module-card').first().waitFor({ state: 'visible', timeout: 45000 });
+  await page.waitForFunction(() => document.querySelector('#userLabel')?.textContent === 'Guest' && /^\\d/.test(document.querySelector('#liveUserCount')?.textContent || ''), { timeout: 45000 });
   const cards = page.locator('#moduleGrid .module-card');
   if (await cards.count() !== 10) throw new Error('Expected ten module cards; found ' + await cards.count());
 
