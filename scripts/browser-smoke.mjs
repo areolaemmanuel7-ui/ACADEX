@@ -94,10 +94,12 @@ try {
   await adminPage.close();
 
   await page.goto(base + '/index.html?home=1', { waitUntil: 'domcontentloaded' });
-  await page.locator('#adminNavLink').evaluate(element => {
-    element.classList.remove('hidden');
-    element.click();
-  });
+  const adminLink = device === 'desktop' ? '#adminNavLink' : '#adminMobileLink';
+  await page.locator(adminLink).evaluate(element => element.classList.remove('hidden'));
+  if (device !== 'desktop') {
+    assert.equal(await page.locator('#adminMobileLink').isVisible(), true, 'Admin action must be visible in the mobile header');
+  }
+  await page.locator(adminLink).click();
   await page.waitForURL(url => url.pathname.endsWith('/admin.html'), { timeout: 5000 });
   assert.equal(await page.title(), 'ACADEX | Administration', 'Homepage Admin link must navigate to the Admin Control Centre');
 

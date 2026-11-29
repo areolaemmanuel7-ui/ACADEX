@@ -255,3 +255,8 @@ input::placeholder,textarea::placeholder{opacity:.78}
 .connect-messages-panel #chatForm{display:grid;gap:10px;margin-top:12px}.connect-messages-panel #chatForm textarea{width:100%;min-height:76px;padding:12px;box-sizing:border-box;font-size:16px;touch-action:manipulation}
 .chat-attachment{display:block;max-width:100%;max-height:340px;object-fit:contain;border-radius:12px;margin-top:9px}
 @media(max-width:600px){.community-row{align-items:flex-start}.connect-chat-head{align-items:flex-start}.connect-conversation-link{min-height:52px}}
+
+/* Keep the Admin route reachable from the compact Android/iPhone header. */
+#adminMobileLink{display:none}
+#adminMobileLink.hidden{display:none!important}
+@media(max-width:800px){#adminMobileLink:not(.hidden){display:inline-flex}}
