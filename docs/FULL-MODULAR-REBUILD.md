@@ -44,3 +44,28 @@ Each module will expose mount(context), render(context), and destroy(context). S
 
 ## Status
 Rebuild branch and architecture inventory created. Production has not been switched. A module is not considered migrated until its complete feature set and integration tests are in place.
+## Execution order and release gates
+
+The rebuild is executed in this order so shared access control is stable before module extraction:
+
+1. **Quality and runtime foundation** — syntax checks, asset-path checks, module registration checks, service-worker precache checks, and browser smoke tests for Android Chromium, iPhone WebKit and desktop Chromium.
+2. **Shared core** — Supabase client lifecycle, auth/session state, profile completion, verification gate, role/permission checks, router, notifications, upload helpers and common UI. Establish the module lifecycle contract before moving feature logic.
+3. **Profiles and Admin** — profile editing, verification requests, Admin entry/navigation, pending-request notifications and scoped module-admin permissions. Test as guest, student, pending student, verified student, module admin and Super Admin.
+4. **ACADEX Connect** — student directory and @mentions, keyboard/focus behavior, feed/media uploads, communities, direct chats, attachments, realtime and private-message access rules.
+5. **Events** — organiser workflows, RSVP, ticket creation, QR generation, secure one-time check-in and organiser permissions.
+6. **Elections** — election drafts, approvals, nominations, eligibility, private ballots, one-vote enforcement and results privacy.
+7. **Content modules** — Opportunities, Library, Marketplace, Talent and Promotions; move each module's data/render/create/edit/filter behavior behind its own lifecycle without changing existing tables or policies.
+8. **Rewards** — referral creation, attribution, verified referral points and leaderboard privacy.
+9. **Release verification** — run the complete authenticated role matrix, mobile/browser matrix, storage and realtime tests; check Supabase security/performance advisors; verify Pages deployment and rollback path.
+10. **Ownership/hosting migration** — only after the new deployment is verified, transfer GitHub ownership and reconcile Netlify/Supabase organisation ownership and redirect URLs.
+
+## Repair log — rebuild branch only
+
+- Removed the literal escaped newline that appeared between the Connect and Rewards home cards.
+- Aligned stylesheet cache keys with the versioned stylesheet URLs in the HTML.
+- Removed duplicate delegated handling for the Back, Create and Sign out controls; the Back control now returns to the ecosystem deterministically.
+- Added a guest-state guard so unauthenticated visitors receive a sign-in prompt instead of issuing protected module-table requests.
+- Restored the missing Playwright browser smoke runner and added a quality workflow that checks JavaScript syntax, local asset references, all ten module registrations, script order, manifest validity and service-worker cache consistency.
+- Added Android, iPhone and desktop browser smoke coverage. These tests are still being exercised; a green syntax/static check is not equivalent to authenticated end-to-end approval.
+
+**Production safety:** These changes remain on `refactor/full-modular-rebuild`. They have not been merged into `main` or deployed to the public site. The existing Supabase project, Auth users, tables, RLS policies, storage and Edge Functions have not been changed by this repair pass.
