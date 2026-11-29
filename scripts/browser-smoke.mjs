@@ -36,7 +36,7 @@ try {
   context = await browser.newContext({ ...options, serviceWorkers: 'block' });
   const page = await context.newPage();
   const pageErrors = [];
-  page.on('pageerror', error => pageErrors.push(error.message));
+  page.on('pageerror', error => pageErrors.push(error.stack || String(error)));
 
   await new Promise(resolve => server.listen(4173, '127.0.0.1', resolve));
   const response = await page.goto('http://127.0.0.1:4173/', { waitUntil: 'domcontentloaded', timeout: 45000 });
@@ -61,7 +61,7 @@ try {
   await email.focus();
   if (!(await email.evaluate(el => document.activeElement === el))) throw new Error('Login email field cannot receive focus.');
 
-  if (pageErrors.length) throw new Error('Browser runtime errors: ' + pageErrors.join(' | '));
+  if (pageErrors.length) throw new Error('Browser runtime errors:\\n' + pageErrors.join('\\n---\\n'));
   console.log('PASS ' + browserName + ' / ' + deviceName + ': landing page, ten module workspaces, back navigation and login form.');
 } finally {
   if (context) await context.close();
