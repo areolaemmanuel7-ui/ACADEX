@@ -69,7 +69,7 @@ check('Service-worker precache contains every local script and stylesheet with m
 });
 
 check('No accidental literal newline escape remains in module grid', () => {
-  assert.ok(!html.includes('\\\\n<button class="module-card"'), 'Literal \\n leaked into rendered HTML');
+  assert.ok(!html.includes(String.fromCharCode(92) + 'n<button class="module-card"'), 'Literal escaped newline leaked into rendered HTML');
 });
 
 check('Manifest and service-worker cache definition are valid', () => {
