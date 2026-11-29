@@ -1,0 +1,20 @@
+/* Student profile workspace renderer. Uses only the shared core contract and explicit callbacks. */
+(function(w){'use strict';
+ async function render({onEdit,onSubmitVerification}={}){
+  const core=w.ACADEX_CORE,host=document.getElementById('moduleContent');
+  if(!core?.ready()||!host)throw new Error('Student profile workspace is not ready.');
+  const db=core.db,user=core.user,p=core.profile,esc=core.escape;
+  if(!user){host.innerHTML='<p class="empty">Log in to view your student profile.</p>';return}
+  if(!w.ACADEX_PROFILE_SERVICE.complete(p)){core.emit('profile:incomplete');return}
+  const fields=w.ACADEX_PROFILE_SERVICE.requiredFields.map(([key])=>key).concat(['bio','avatar_url']);
+  const complete=fields.filter(key=>String(p?.[key]||'').trim()).length,score=Math.round(complete/fields.length*100);
+  const {data:req,error}=await db.from('acadex_verification_requests').select('id,status,submitted_at').eq('user_id',user.id).order('submitted_at',{ascending:false}).limit(1).maybeSingle();
+  if(error)throw error;
+  const verifyUi=p.verification_status==='verified'?'<p class="card-meta">✓ Verified student</p>':req?.status==='pending'?'<section class="content-card verification-pending"><p class="eyebrow">PROFILE SUBMITTED</p><h3>Your profile is submitted. Please wait for approval.</h3><p>Your profile is complete and your verification request has been received. You do not need to create another request.</p><p class="card-meta">Submitted '+new Date(req.submitted_at).toLocaleDateString()+'</p></section>':'<p class="card-meta">Verification not yet approved</p><button class="btn gold" id="submitVerification">Submit for verification</button>';
+  host.innerHTML='<section class="mx-dashboard"><div class="mx-dash-head"><div><p class="eyebrow">PROFILE STRENGTH</p><h3>'+score+'% complete</h3><p>Your required student identity is complete. You can now use ACADEX and request verification.</p></div><button class="btn gold small" id="editProfileTop">Improve profile</button></div><div class="mx-kpis"><div><small>Completed fields</small><b>'+complete+'/'+fields.length+'</b></div><div><small>Verification</small><b>'+esc(p.verification_status||'Pending')+'</b></div><div><small>Username tag</small><b>@'+esc(p.username)+'</b></div></div></section><article class="content-card profile-card"><div class="avatar">'+esc((p.full_name||user.email||'S').slice(0,1).toUpperCase())+'</div><h3>'+esc(p.full_name||'Student')+'</h3><p class="username-tag">@'+esc(p.username)+'</p><p>'+esc(p.university||'Institution not set')+' · '+esc(p.department||'Department not set')+'</p><p>'+esc(p.course_of_study||'')+' '+esc(p.academic_level||'')+'</p><p>'+esc(p.bio||'Add a short bio to introduce yourself.')+'</p>'+verifyUi+'<button class="btn outline" id="editProfile">Edit student profile</button></article><section class="content-card connect-directory"><div class="connect-section-heading"><div><span class="module-kicker">STUDENT DIRECTORY</span><h3>Find a student</h3><p class="muted">Search by a student’s name or unique @username.</p></div></div><form id="connectStudentSearchForm" class="connect-search-form" role="search"><label class="connect-searchbox" for="studentSearch"><span class="connect-at">@</span><input id="studentSearch" name="username" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Enter student name or @username" aria-label="Search students by username only"><span class="connect-search-hint">Search by name or @username</span></label><button type="submit" class="btn gold connect-search-button">Search students</button></form><div id="studentResults" aria-live="polite"></div></section>';
+  document.getElementById('editProfileTop')?.addEventListener('click',()=>onEdit?.());
+  document.getElementById('editProfile')?.addEventListener('click',()=>onEdit?.());
+  document.getElementById('submitVerification')?.addEventListener('click',()=>Promise.resolve(onSubmitVerification?.()).catch(error=>core.notify(error.message||'Verification request failed.')));
+ }
+ w.ACADEX_PROFILE_VIEW=Object.freeze({render});
+})(window);
