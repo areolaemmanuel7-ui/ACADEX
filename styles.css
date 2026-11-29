@@ -245,3 +245,13 @@ input::placeholder,textarea::placeholder{opacity:.78}
 .mention-empty{margin:4px;padding:8px;color:#c5bda9;font-size:12px}
 .connect-searchbox input,.connect-composer textarea#connectBody,#chatForm textarea{font-size:16px!important;min-height:48px;touch-action:manipulation;pointer-events:auto}
 @media(max-width:600px){.mention-suggestions{max-height:180px}.connect-searchbox input{min-height:54px}}
+
+/* ACADEX Connect navigation, community and chat repair */
+.connect-view[hidden]{display:none!important}.connect-view{min-width:0}
+.community-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 4px;border-bottom:1px solid rgba(255,255,255,.08)}
+.community-row>div{display:grid;gap:4px;min-width:0}.community-row b{color:#f1dfb7}.community-row span,.community-row small{display:block;color:#a9a9a9;font-size:.8rem;overflow-wrap:anywhere}
+.connect-conversation-link{display:flex!important;flex-direction:column;align-items:flex-start;gap:4px;width:100%;margin:6px 0;padding:12px!important;text-align:left}.connect-conversation-link small{font-size:.72rem;opacity:.72}
+.connect-chat-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.connect-chat-head h4{margin:0}
+.connect-messages-panel #chatForm{display:grid;gap:10px;margin-top:12px}.connect-messages-panel #chatForm textarea{width:100%;min-height:76px;padding:12px;box-sizing:border-box;font-size:16px;touch-action:manipulation}
+.chat-attachment{display:block;max-width:100%;max-height:340px;object-fit:contain;border-radius:12px;margin-top:9px}
+@media(max-width:600px){.community-row{align-items:flex-start}.connect-chat-head{align-items:flex-start}.connect-conversation-link{min-height:52px}}
