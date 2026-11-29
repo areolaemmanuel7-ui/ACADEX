@@ -69,3 +69,13 @@ The rebuild is executed in this order so shared access control is stable before 
 - Added Android, iPhone and desktop browser smoke coverage. These tests are still being exercised; a green syntax/static check is not equivalent to authenticated end-to-end approval.
 
 **Production safety:** These changes remain on `refactor/full-modular-rebuild`. They have not been merged into `main` or deployed to the public site. The existing Supabase project, Auth users, tables, RLS policies, storage and Edge Functions have not been changed by this repair pass.
+
+## Backend audit snapshot — 29 November 2026
+
+The existing Supabase project is `ACTIVE_HEALTHY`; the health advisor returned no findings. No database schema, policy, key, Auth or Storage changes were made during this pass.
+
+- **Security advisor:** 1 public-execution SECURITY DEFINER warning, 8 authenticated-execution SECURITY DEFINER warnings, and leaked-password protection disabled. The flagged function definitions were inspected: admin list/review operations check the signed-in identity and module-admin permission; community/chat/referral operations check identity and/or verified-student status; the public user-count function returns only an aggregate count. These warnings still need a formal least-privilege review; do not bulk-revoke grants because that could break approved workflows.
+- **Performance advisor:** 46 RLS init-plan findings, 31 multiple-permissive-policy findings and 78 unused-index notices. These are optimization/security-review items, not evidence that the project is offline. Review each policy pair and index against actual queries before changing production.
+- **Immediate Auth hardening:** enable leaked-password protection in Supabase Authentication → Password Security. This dashboard setting was not changed by the available project actions.
+- **Request audit:** the unauthenticated browser test was initially generating protected-table 401 responses. The guest guard was added; the latest log sample after that change showed no 401 requests in the most recent one-minute window. The stricter browser assertion now checks that guest sessions never request protected REST tables.
+
