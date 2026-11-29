@@ -3,7 +3,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main, refactor/modular-architecture, refactor/full-modular-rebuild]
+    branches: [main, refactor/modular-architecture]
   workflow_dispatch:
 
 jobs:
