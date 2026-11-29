@@ -93,6 +93,12 @@ try {
   assert.deepEqual(adminPageErrors, [], 'Admin browser runtime errors: ' + adminPageErrors.join('; '));
   await adminPage.close();
 
+  await page.goto(base + '/index.html?home=1', { waitUntil: 'domcontentloaded' });
+  await page.locator('#adminNavLink').evaluate(element => element.classList.remove('hidden'));
+  await page.locator('#adminNavLink').click();
+  await page.waitForURL(url => url.pathname.endsWith('/admin.html'), { timeout: 5000 });
+  assert.equal(await page.title(), 'ACADEX | Administration', 'Homepage Admin link must navigate to the Admin Control Centre');
+
   assert.deepEqual(pageErrors, [], 'Homepage browser runtime errors: ' + pageErrors.join('; '));
 
   console.log('ACADEX smoke tests passed: ' + browserName + '/' + device + '; homepage, ten modules, assets, legal routes, and Terms fallback guard verified.');
