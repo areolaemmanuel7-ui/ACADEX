@@ -1,7 +1,7 @@
 (()=>{'use strict';
 const $=id=>document.getElementById(id), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let userCountChannel=null,userCountPollStarted=false,studentApprovalChannel=null,usernameSuggestTimer=null,mentionTargetInput=null;
-async function updateLiveUserCount(){const node=$('liveUserCount');if(!node||!db)return;try{let count=null;const rpc=await db.rpc('get_acadex_user_count');if(!rpc.error&&rpc.data!==null)count=Number(rpc.data);if(!Number.isFinite(count)){const result=await db.from('profiles').select('id',{count:'exact',head:true});if(result.error)throw result.error;count=Number(result.count||0)}node.textContent=count.toLocaleString();node.setAttribute('aria-label',count+' registered ACADEX students')}catch(err){node.textContent='Count unavailable';console.warn('ACADEX live student count unavailable:',err.message)}}
+async function updateLiveUserCount(){const node=$('liveUserCount');if(!node||!db)return;try{const rpc=await db.rpc('get_acadex_user_count');if(rpc.error)throw rpc.error;const count=Number(rpc.data);if(!Number.isFinite(count)||count<0)throw Error('The public student count is unavailable.');node.textContent=count.toLocaleString();node.setAttribute('aria-label',count+' registered ACADEX students')}catch(err){node.textContent='Count unavailable';console.warn('ACADEX live student count unavailable:',err.message)}}
 
 const requiredProfileFields=[
  ['full_name','Full name'],['username','Username'],['university','Institution'],
