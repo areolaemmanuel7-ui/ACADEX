@@ -3,13 +3,11 @@ const $=id=>document.getElementById(id), esc=v=>String(v??'').replace(/[&<>"']/g
 let userCountChannel=null,userCountPollStarted=false,studentApprovalChannel=null,usernameSuggestTimer=null,mentionTargetInput=null;
 async function updateLiveUserCount(){const node=$('liveUserCount');if(!node||!db)return;try{let count=null;const rpc=await db.rpc('get_acadex_user_count');if(!rpc.error&&rpc.data!==null)count=Number(rpc.data);if(!Number.isFinite(count)){const result=await db.from('profiles').select('id',{count:'exact',head:true});if(result.error)throw result.error;count=Number(result.count||0)}node.textContent=count.toLocaleString();node.setAttribute('aria-label',count+' registered ACADEX students')}catch(err){node.textContent='Count unavailable';console.warn('ACADEX live student count unavailable:',err.message)}}
 
-const requiredProfileFields=[
- ['full_name','Full name'],['username','Username'],['university','Institution'],
- ['faculty','Faculty'],['department','Department'],['course_of_study','Course of study'],
- ['academic_level','Academic level']
-];
-function profileMissing(p){return requiredProfileFields.filter(([k])=>!String(p?.[k]||'').trim()||(k==='username'&&!/^[a-z0-9_]{3,20}$/.test(String(p?.username||'')))).map(([,label])=>label)}
-function profileIsComplete(p){return profileMissing(p).length===0}
+const profileService=window.ACADEX_PROFILE_SERVICE;
+if(!profileService)throw new Error('ACADEX profile service failed to load.');
+const requiredProfileFields=profileService.requiredFields;
+function profileMissing(p){return profileService.missing(p)}
+function profileIsComplete(p){return profileService.complete(p)}
 function closeProfileGate(){document.body.classList.remove('profile-incomplete');document.getElementById('profileCompletionGate')?.remove()}
 function closeVerificationGate(){document.getElementById('verificationApprovalGate')?.remove()}
 function showVerificationGate(){if(!user||!profileIsComplete(profile)||profile?.verification_status==='verified')return;let gate=document.getElementById('verificationApprovalGate');if(!gate){gate=document.createElement('section');gate.id='verificationApprovalGate';gate.setAttribute('role','dialog');gate.setAttribute('aria-modal','true');document.body.appendChild(gate)}const rejected=profile?.verification_status==='rejected';gate.innerHTML='<div class="profile-gate-panel verification-gate-panel"><div class="profile-gate-brand">ACADEX</div><p class="eyebrow">STUDENT ACCESS CONTROL</p><h1>'+(rejected?'Verification needs attention':'Your profile is awaiting approval')+'</h1><p class="profile-gate-intro">'+(rejected?'Your student verification was not approved. Open your profile to review the status and contact administration.':'Your profile is complete and your verification request is awaiting administrator review. The nine student modules unlock automatically after approval.')+'</p><div class="verification-status-pill">'+(rejected?'Verification rejected':'Pending administrator approval')+'</div><button class="btn gold profile-gate-submit" type="button" data-module="profiles">View student profile</button><button class="profile-gate-logout" type="button" id="verificationGateLogout">Sign out</button></div>';if(canAccessAdmin){const adminLink=document.createElement('a');adminLink.className='btn gold profile-gate-submit';adminLink.href='./admin.html';adminLink.textContent='Open Admin Control Centre';gate.querySelector('.profile-gate-panel')?.append(adminLink)}gate.querySelector('#verificationGateLogout').addEventListener('click',()=>db.auth.signOut())}
@@ -61,6 +59,13 @@ async function submitVerificationRequest(){
 const cfg=window.ACADEX_CONFIG||{}, modules=window.ACADEX_MODULES.definitions;
 let db=null,user=null,current=null,profile=null,canAccessAdmin=false,authMode='signup',busy=false,checkinProcessed=false,currentModuleRows=[],activeModuleFilter='';
 const moduleExperience=window.ACADEX_MODULES.experiences;
+const sharedCore=window.ACADEX_CORE;
+if(!sharedCore)throw new Error('ACADEX shared core failed to load.');
+sharedCore.bind({
+ getDb:()=>db,getUser:()=>user,getProfile:()=>profile,getCurrentModule:()=>current,getCanAccessAdmin:()=>canAccessAdmin,
+ canAccessModule:key=>enforceStudentModuleAccess(key),
+ notify:(message)=>toast(message)
+});
 function renderModuleExperience(key){
  const m=moduleExperience[key];if(!m)return;
  document.body.dataset.module=key;
