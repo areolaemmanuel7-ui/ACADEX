@@ -54,7 +54,7 @@ check('All ten modules register exactly once and have a user-facing experience',
 });
 
 check('Shared core and profile services load before the app and expose stable contracts', () => {
-  const ordered = ['modules/admin/access.js','modules/core.js','modules/registry.js','modules/profiles/profile-service.js','modules/profiles/view.js','modules/profiles/index.js','modules/connect/private-chat.js','app.js'];
+  const ordered = ['modules/core.js','modules/admin/access.js','modules/registry.js','modules/profiles/profile-service.js','modules/profiles/view.js','modules/profiles/index.js','modules/connect/private-chat.js','app.js'];
   let last = -1;
   for (const item of ordered) {
     const next = html.indexOf(item);
