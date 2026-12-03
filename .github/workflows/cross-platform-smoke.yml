@@ -1,4 +1,10 @@
 name: ACADEX cross-platform smoke tests
+
+# Keep one full cross-platform run active per ref; do not cancel a run midway.
+concurrency:
+  group: acadex-browser-smoke-${{ github.ref }}
+  cancel-in-progress: false
+
 on:
   pull_request:
     branches: [main]
@@ -8,6 +14,7 @@ on:
 
 jobs:
   browser-smoke:
+    timeout-minutes: 30
     name: ${{ matrix.os }} · ${{ matrix.browser }} · ${{ matrix.device }}
     runs-on: ${{ matrix.os }}
     strategy:
