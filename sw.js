@@ -1,4 +1,4 @@
-const CACHE='acadex-3.2.0-password-visibility';
+const CACHE='acadex-3.2.1-opportunity-deadlines';
 const FILES=['./','./index.html','./maintenance.html','./maintenance.json','./styles.css?v=3.2.40','./module-experiences.css?v=3.2.37','./app.js?v=3.2.41','./modules/connect/private-chat.js?v=1.0.2','./config.js','./manifest.webmanifest','./privacy.html','./terms.html','./admin.html','./admin.js?v=3.2.9'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('acadex-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
