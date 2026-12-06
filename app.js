@@ -329,5 +329,7 @@ document.addEventListener('click',e=>{if(e.target.id==='publishConnect')publishC
 if('serviceWorker' in navigator){navigator.serviceWorker.addEventListener('message',event=>{if(event.data?.type==='ACADEX_OPEN_MODULE'&&modules[event.data.module])openModule(event.data.module)})}
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('ACADEX offline support unavailable:',e));
 
+function updateConnectionStatus(){const banner=document.getElementById('connectionStatus');if(!banner)return;const offline=!navigator.onLine;banner.hidden=!offline;banner.textContent=offline?'You are offline. Some saved content may remain available, but new requests and updates need an internet connection.':'You are back online.';banner.classList.toggle('is-online',!offline)}
+window.addEventListener('offline',updateConnectionStatus);window.addEventListener('online',()=>{updateConnectionStatus();const banner=document.getElementById('connectionStatus');if(banner){banner.hidden=false;setTimeout(()=>{if(navigator.onLine)banner.hidden=true},3500)}});updateConnectionStatus();
 init().catch(e=>{console.error(e);toast(e.message||'ACADEX could not start.')});
 })();
