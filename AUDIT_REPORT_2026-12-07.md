@@ -35,3 +35,26 @@ Students often discover scholarships, internships and jobs that classmates can a
 - App commit: d6a8d0d6317844172c007645b6cd8818c1b472ad
 - Service-worker commit: 91bae1fb1787848e456c8beb0626a5ada26e76b7
 - HTML version commit: 0eecd14698de6df1e35e058d3c712a7085737c69
+
+
+## 8 December 2026 — Service-worker asset cache alignment
+
+### Finding
+The current page references `app.js?v=3.2.44`, while the service worker precache still requested `app.js?v=3.2.41`. The service-worker cache name was also still tied to the 7 December opportunity-sharing release. This mismatch could leave offline/precache behaviour behind the active app bundle.
+
+### Change
+- Updated the service-worker cache namespace to `acadex-3.2.45-asset-cache-alignment` so clients install a fresh cache.
+- Aligned the precached app bundle URL with the current `index.html` reference (`app.js?v=3.2.44`).
+- Left the stylesheet URLs unchanged because they match the current HTML references.
+- No database, authentication, RLS, student-data, or module logic changed.
+
+### Validation and release
+- JavaScript syntax parsing of the updated service worker passed.
+- GitHub Pages deployment, release-safety and cross-platform workflows were queued for commit `0b6c98731f466da9ffb71867cc8307d1388d8add` at review time; live deployment is not yet verified.
+- The immediately preceding production commit `a50c0a6dd3777f8b25dd651539671ba2abf436c2` had successful Pages deployment, release-safety and cross-platform workflows.
+
+### Supabase and Netlify
+- Supabase project `zhfgmtqmufbzbwgobqms` remains ACTIVE_HEALTHY.
+- Security Advisor still reports leaked-password protection disabled, eight authenticated-callable SECURITY DEFINER functions and one anon-callable SECURITY DEFINER function. No permission changes made.
+- Performance Advisor reports 78 unused-index notices and 31 multiple-permissive-policy warnings; no indexes or policies changed.
+- Netlify `acadexng` published deploy remains ready; GitHub Pages remains the configured production path.
