@@ -43,14 +43,14 @@ Students often discover scholarships, internships and jobs that classmates can a
 The current page references `app.js?v=3.2.44`, while the service worker precache still requested `app.js?v=3.2.41`. The service-worker cache name was also still tied to the 7 December opportunity-sharing release. This mismatch could leave offline/precache behaviour behind the active app bundle.
 
 ### Change
-- Updated the service-worker cache namespace to `acadex-3.2.45-asset-cache-alignment` so clients install a fresh cache.
+- Updated the service-worker cache namespace to `acadex-3.2.44-asset-cache-alignment` so clients install a fresh cache.
 - Aligned the precached app bundle URL with the current `index.html` reference (`app.js?v=3.2.44`).
 - Left the stylesheet URLs unchanged because they match the current HTML references.
 - No database, authentication, RLS, student-data, or module logic changed.
 
 ### Validation and release
 - JavaScript syntax parsing of the updated service worker passed.
-- GitHub Pages deployment, release-safety and cross-platform workflows were queued for commit `0b6c98731f466da9ffb71867cc8307d1388d8add` at review time; live deployment is not yet verified.
+- The first release-safety run caught that the cache namespace's numeric version must match the app bundle version. This was corrected to `acadex-3.2.44-asset-cache-alignment` while retaining a distinct cache name. The corrected commit `3c356e217ad61472687b0e6d8302262c74a9c474` is now the release candidate; Pages deployment and final release checks are not yet verified.
 - The immediately preceding production commit `a50c0a6dd3777f8b25dd651539671ba2abf436c2` had successful Pages deployment, release-safety and cross-platform workflows.
 
 ### Supabase and Netlify
