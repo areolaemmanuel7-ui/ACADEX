@@ -274,3 +274,10 @@ input::placeholder,textarea::placeholder{opacity:.78}
 .connection-status{position:sticky;top:0;z-index:1000;padding:10px 16px;text-align:center;background:#4a3515;color:#fff2d0;border-bottom:1px solid #d6ae5b;font-size:13px;line-height:1.45}
 .connection-status.is-online{background:#183b2a;color:#e4ffed}
 .connection-status[hidden]{display:none}
+
+
+/* Respect students' operating-system reduced-motion preference. */
+@media (prefers-reduced-motion: reduce){
+ html{scroll-behavior:auto!important}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
