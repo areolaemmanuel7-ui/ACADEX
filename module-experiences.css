@@ -157,3 +157,24 @@ body[data-module] button:not(.mention-link){
   border-color:#d8a83f!important;color:#17140d!important;
 }
 body[data-module] .mx-tabs button.active{background:linear-gradient(135deg,#ffe8a8,#edbd50)!important;color:#17140d!important}
+
+
+/* ACADEX professional module workspace refinement — shared black/gold system */
+body[data-module]{--mx-accent:#e8b84b;--mx-line:#3b3020;--mx-wash:#1b1710;--mx-glow:#e8b84b1c}
+body[data-module] .module-experience{border-color:#4a3a20;background:linear-gradient(135deg,#19160f 0%,#101114 58%,#17130c 100%);box-shadow:0 18px 48px #0005}
+body[data-module] .mx-mark{border-color:#705522;background:linear-gradient(145deg,#2a2112,#111);color:#f2cb70;box-shadow:inset 0 1px #ffffff12,0 10px 28px #0005}
+body[data-module] .mx-feature{border-color:#3b3020;background:linear-gradient(145deg,#171716,#101114);border-radius:13px;min-height:112px;transition:transform .18s ease,border-color .18s ease}
+body[data-module] .mx-feature:hover{transform:translateY(-2px);border-color:#8a6a2b}
+body[data-module] .mx-feature span,body[data-module] .mx-copy .eyebrow,body[data-module] .workspace-head .eyebrow{color:#e8b84b}
+body[data-module] .mx-tabs button{border-color:#42351f;background:#12110e;color:#c8c0b1}
+body[data-module] .mx-tabs button.active{background:linear-gradient(135deg,#f2d17c,#d9a43b);border-color:#d9a43b;color:#17130a}
+body[data-module] .mx-advanced{border-color:#3b3020;background:#11110f}
+body[data-module] .mx-advanced button:focus-visible,body[data-module] .mx-tabs button:focus-visible,body[data-module] .content-card button:focus-visible{outline:2px solid #f2cb70;outline-offset:3px}
+body[data-module] .content-card{border-color:#3b3020;border-radius:14px;background:linear-gradient(145deg,#191816,#111214);box-shadow:0 10px 28px #0003;transition:transform .18s ease,border-color .18s ease}
+body[data-module] .content-card:hover{border-color:#725725}
+body[data-module] .content-card .btn.gold{background:linear-gradient(135deg,#f2d17c,#d9a43b);border-color:#d9a43b;color:#17130a}
+body[data-module] .content-card .card-meta span,body[data-module] .content-card .price{color:#f0c96b}
+body[data-module] .mx-dashboard{border-color:#40331e;background:linear-gradient(145deg,#17150f,#0e1013);box-shadow:0 14px 34px #0004}
+body[data-module] .mx-kpis>div{border-color:#40331e;background:#e8b84b08}
+body[data-module] .mx-kpis b{color:#f0c96b}
+@media(prefers-reduced-motion:reduce){body[data-module] .mx-feature,body[data-module] .content-card{transition:none}body[data-module] .mx-feature:hover{transform:none}}
