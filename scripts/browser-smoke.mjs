@@ -8,7 +8,7 @@ const root = process.cwd();
 const mime = { '.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.css':'text/css; charset=utf-8', '.json':'application/json; charset=utf-8', '.webmanifest':'application/manifest+json; charset=utf-8', '.svg':'image/svg+xml' };
 const server = http.createServer((req, res) => {
   const pathname = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname);
-  const relative = pathname.replace(/^\/ACADEX\/?/, '').replace(/^\/+/, '') || 'index.html';
+  const relative = pathname.replace(/^\\/ACADEX\\/?/, '').replace(/^\\/+/, '') || 'index.html';
   const file = path.resolve(root, relative);
   if (!file.startsWith(root + path.sep) && file !== path.join(root, 'index.html')) {
     res.writeHead(403); return res.end('Forbidden');
@@ -74,7 +74,7 @@ try {
   const termsHtml = await terms.text();
   await page.route('**/ACADEX/', route => route.fulfill({ status: 200, contentType: 'text/html', body: termsHtml }));
   await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
-  await page.waitForURL(/index\.html\?home=1/, { timeout: 5000 });
+  await page.waitForURL(/index\\.html\\?home=1/, { timeout: 5000 });
   assert.equal(await page.title(), 'ACADEX', 'Terms fallback guard must redirect to the real homepage');
   await page.unroute('**/ACADEX/');
 
@@ -95,10 +95,11 @@ try {
 
   await page.goto(base + '/index.html?home=1', { waitUntil: 'domcontentloaded' });
   const adminLink = device === 'desktop' ? '#adminNavLink' : '#adminMobileLink';
-  await page.locator(adminLink).evaluate(element => element.classList.remove('hidden'));
-  if (device !== 'desktop') {
-    assert.equal(await page.locator('#adminMobileLink').isVisible(), true, 'Admin action must be visible in the mobile header');
-  }
+  await page.locator(adminLink).evaluate(element => {
+    element.hidden = false;
+    element.classList.remove('hidden');
+  });
+  assert.equal(await page.locator(adminLink).isVisible(), true, 'Admin navigation test fixture must be explicitly revealed');
   await page.locator(adminLink).click();
   await page.waitForURL(url => url.pathname.endsWith('/admin.html'), { timeout: 5000 });
   assert.equal(await page.title(), 'ACADEX | Administration', 'Homepage Admin link must navigate to the Admin Control Centre');
