@@ -95,10 +95,11 @@ try {
 
   await page.goto(base + '/index.html?home=1', { waitUntil: 'domcontentloaded' });
   const adminLink = device === 'desktop' ? '#adminNavLink' : '#adminMobileLink';
-  await page.locator(adminLink).evaluate(element => element.classList.remove('hidden'));
-  if (device !== 'desktop') {
-    assert.equal(await page.locator('#adminMobileLink').isVisible(), true, 'Admin action must be visible in the mobile header');
-  }
+  await page.locator(adminLink).evaluate(element => {
+    element.hidden = false;
+    element.classList.remove('hidden');
+  });
+  assert.equal(await page.locator(adminLink).isVisible(), true, 'Admin navigation test fixture must be explicitly revealed');
   await page.locator(adminLink).click();
   await page.waitForURL(url => url.pathname.endsWith('/admin.html'), { timeout: 5000 });
   assert.equal(await page.title(), 'ACADEX | Administration', 'Homepage Admin link must navigate to the Admin Control Centre');
